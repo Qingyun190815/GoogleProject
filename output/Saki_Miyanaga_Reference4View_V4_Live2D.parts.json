@@ -1,0 +1,758 @@
+{
+  "canvas": [
+    3072,
+    5504
+  ],
+  "head_transform": {
+    "scale_x": 1.0733652312599682,
+    "scale_y": 1.0350877192982457,
+    "offset": [
+      842,
+      144
+    ],
+    "source_landmarks": {
+      "eye_r": [
+        503.0,
+        649.0
+      ],
+      "eye_l": [
+        790.0,
+        649.0
+      ],
+      "crown": [
+        618.5,
+        54.0
+      ],
+      "chin": [
+        649.0,
+        998.0
+      ],
+      "nose": [
+        645.5,
+        767.5
+      ],
+      "mouth": [
+        647.0,
+        860.0
+      ],
+      "neck_bottom": [
+        647.0,
+        1161.0
+      ]
+    }
+  },
+  "parts": {
+    "Hair_Back": {
+      "file": "Saki_Miyanaga_V4_Parts/Hair_Back.png",
+      "offset": [
+        895,
+        695
+      ],
+      "size": [
+        1186,
+        716
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Thigh_Bare_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Thigh_Bare_R.png",
+      "offset": [
+        1119,
+        3055
+      ],
+      "size": [
+        370,
+        1198
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Sock_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Sock_R.png",
+      "offset": [
+        1132,
+        4108
+      ],
+      "size": [
+        296,
+        1061
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Shoe_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Shoe_R.png",
+      "offset": [
+        1140,
+        5032
+      ],
+      "size": [
+        292,
+        368
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Thigh_Bare_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Thigh_Bare_L.png",
+      "offset": [
+        1560,
+        3055
+      ],
+      "size": [
+        397,
+        1198
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Sock_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Sock_L.png",
+      "offset": [
+        1632,
+        4108
+      ],
+      "size": [
+        292,
+        1057
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Shoe_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Shoe_L.png",
+      "offset": [
+        1628,
+        5032
+      ],
+      "size": [
+        292,
+        368
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Skirt_Panel_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Skirt_Panel_R.png",
+      "offset": [
+        944,
+        2451
+      ],
+      "size": [
+        409,
+        809
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Skirt_Panel_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Skirt_Panel_L.png",
+      "offset": [
+        1727,
+        2451
+      ],
+      "size": [
+        405,
+        809
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Skirt_Center": {
+      "file": "Saki_Miyanaga_V4_Parts/Skirt_Center.png",
+      "offset": [
+        1327,
+        2451
+      ],
+      "size": [
+        426,
+        809
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Arm_Upper_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Arm_Upper_R.png",
+      "offset": [
+        915,
+        1823
+      ],
+      "size": [
+        306,
+        494
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Arm_Lower_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Arm_Lower_R.png",
+      "offset": [
+        767,
+        2220
+      ],
+      "size": [
+        333,
+        661
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Hand_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Hand_R.png",
+      "offset": [
+        604,
+        2788
+      ],
+      "size": [
+        304,
+        424
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Arm_Upper_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Arm_Upper_L.png",
+      "offset": [
+        1876,
+        1823
+      ],
+      "size": [
+        272,
+        497
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Arm_Lower_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Arm_Lower_L.png",
+      "offset": [
+        1960,
+        2220
+      ],
+      "size": [
+        346,
+        661
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Hand_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Hand_L.png",
+      "offset": [
+        2160,
+        2788
+      ],
+      "size": [
+        304,
+        416
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Sleeve_Short_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Sleeve_Short_R.png",
+      "offset": [
+        932,
+        1335
+      ],
+      "size": [
+        321,
+        622
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Sleeve_Short_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Sleeve_Short_L.png",
+      "offset": [
+        1823,
+        1335
+      ],
+      "size": [
+        309,
+        617
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Sailor_Blouse_Torso": {
+      "file": "Saki_Miyanaga_V4_Parts/Sailor_Blouse_Torso.png",
+      "offset": [
+        1084,
+        1331
+      ],
+      "size": [
+        895,
+        1237
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Neck_Collarbone_Continuation": {
+      "file": "Saki_Miyanaga_V4_Parts/Neck_Collarbone_Continuation.png",
+      "offset": [
+        1395,
+        1275
+      ],
+      "size": [
+        290,
+        114
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Neck_Skin": {
+      "file": "Saki_Miyanaga_V4_Parts/Neck_Skin.png",
+      "offset": [
+        1372,
+        1127
+      ],
+      "size": [
+        328,
+        185
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Sailor_Collar": {
+      "file": "Saki_Miyanaga_V4_Parts/Sailor_Collar.png",
+      "offset": [
+        1116,
+        1204
+      ],
+      "size": [
+        840,
+        465
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Scarf_Loop": {
+      "file": "Saki_Miyanaga_V4_Parts/Scarf_Loop.png",
+      "offset": [
+        1216,
+        1452
+      ],
+      "size": [
+        640,
+        237
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Scarf_Tail_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Scarf_Tail_R.png",
+      "offset": [
+        1364,
+        1687
+      ],
+      "size": [
+        189,
+        721
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Scarf_Tail_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Scarf_Tail_L.png",
+      "offset": [
+        1523,
+        1687
+      ],
+      "size": [
+        197,
+        721
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Scarf_Knot": {
+      "file": "Saki_Miyanaga_V4_Parts/Scarf_Knot.png",
+      "offset": [
+        1480,
+        1656
+      ],
+      "size": [
+        112,
+        76
+      ],
+      "visible": true,
+      "source": "V3 body"
+    },
+    "Ear_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Ear_R.png",
+      "offset": [
+        1195,
+        858
+      ],
+      "size": [
+        110,
+        159
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Ear_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Ear_L.png",
+      "offset": [
+        1761,
+        855
+      ],
+      "size": [
+        113,
+        162
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Face_Base": {
+      "file": "Saki_Miyanaga_V4_Parts/Face_Base.png",
+      "offset": [
+        1253,
+        533
+      ],
+      "size": [
+        559,
+        646
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Nose_Point": {
+      "file": "Saki_Miyanaga_V4_Parts/Nose_Point.png",
+      "offset": [
+        1531,
+        932
+      ],
+      "size": [
+        8,
+        14
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Mouth_Cavity": {
+      "file": "Saki_Miyanaga_V4_Parts/Mouth_Cavity.png",
+      "offset": [
+        1503,
+        1020
+      ],
+      "size": [
+        69,
+        53
+      ],
+      "visible": false,
+      "source": "V4 generated head"
+    },
+    "Mouth_Tongue": {
+      "file": "Saki_Miyanaga_V4_Parts/Mouth_Tongue.png",
+      "offset": [
+        1516,
+        1050
+      ],
+      "size": [
+        48,
+        23
+      ],
+      "visible": false,
+      "source": "V4 generated head"
+    },
+    "Mouth_Teeth": {
+      "file": "Saki_Miyanaga_V4_Parts/Mouth_Teeth.png",
+      "offset": [
+        1510,
+        1022
+      ],
+      "size": [
+        56,
+        16
+      ],
+      "visible": false,
+      "source": "V4 generated head"
+    },
+    "Mouth_Closed": {
+      "file": "Saki_Miyanaga_V4_Parts/Mouth_Closed.png",
+      "offset": [
+        1500,
+        1029
+      ],
+      "size": [
+        75,
+        10
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Eye_R_Sclera": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_R_Sclera.png",
+      "offset": [
+        1261,
+        728
+      ],
+      "size": [
+        202,
+        167
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Eye_R_Iris_Base": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_R_Iris_Base.png",
+      "offset": [
+        1327,
+        752
+      ],
+      "size": [
+        109,
+        138
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Eye_R_Highlight_Main": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_R_Highlight_Main.png",
+      "offset": [
+        1325,
+        801
+      ],
+      "size": [
+        30,
+        28
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Eye_R_Eyelash_Upper": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_R_Eyelash_Upper.png",
+      "offset": [
+        1258,
+        695
+      ],
+      "size": [
+        207,
+        155
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Eye_R_Closed": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_R_Closed.png",
+      "offset": [
+        1268,
+        804
+      ],
+      "size": [
+        185,
+        50
+      ],
+      "visible": false,
+      "source": "V4 generated head"
+    },
+    "Eye_L_Sclera": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_L_Sclera.png",
+      "offset": [
+        1610,
+        728
+      ],
+      "size": [
+        181,
+        163
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Eye_L_Iris_Base": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_L_Iris_Base.png",
+      "offset": [
+        1635,
+        752
+      ],
+      "size": [
+        109,
+        138
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Eye_L_Highlight_Main": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_L_Highlight_Main.png",
+      "offset": [
+        1632,
+        800
+      ],
+      "size": [
+        31,
+        29
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Eye_L_Eyelash_Upper": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_L_Eyelash_Upper.png",
+      "offset": [
+        1603,
+        696
+      ],
+      "size": [
+        204,
+        154
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Eye_L_Closed": {
+      "file": "Saki_Miyanaga_V4_Parts/Eye_L_Closed.png",
+      "offset": [
+        1620,
+        804
+      ],
+      "size": [
+        185,
+        50
+      ],
+      "visible": false,
+      "source": "V4 generated head"
+    },
+    "Shy_Blush": {
+      "file": "Saki_Miyanaga_V4_Parts/Shy_Blush.png",
+      "offset": [
+        1268,
+        864
+      ],
+      "size": [
+        531,
+        176
+      ],
+      "visible": false,
+      "source": "V4 generated head"
+    },
+    "Hair_Side_Outer_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Hair_Side_Outer_R.png",
+      "offset": [
+        912,
+        261
+      ],
+      "size": [
+        390,
+        629
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Hair_Side_Outer_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Hair_Side_Outer_L.png",
+      "offset": [
+        1780,
+        282
+      ],
+      "size": [
+        261,
+        608
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Hair_Tuft_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Hair_Tuft_R.png",
+      "offset": [
+        917,
+        506
+      ],
+      "size": [
+        318,
+        316
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Hair_Front_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Hair_Front_R.png",
+      "offset": [
+        1297,
+        199
+      ],
+      "size": [
+        182,
+        553
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Hair_Front_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Hair_Front_L.png",
+      "offset": [
+        1604,
+        200
+      ],
+      "size": [
+        181,
+        577
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Hair_Front_Center": {
+      "file": "Saki_Miyanaga_V4_Parts/Hair_Front_Center.png",
+      "offset": [
+        1476,
+        196
+      ],
+      "size": [
+        128,
+        652
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Brow_R": {
+      "file": "Saki_Miyanaga_V4_Parts/Brow_R.png",
+      "offset": [
+        1223,
+        622
+      ],
+      "size": [
+        230,
+        56
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Brow_L": {
+      "file": "Saki_Miyanaga_V4_Parts/Brow_L.png",
+      "offset": [
+        1601,
+        623
+      ],
+      "size": [
+        233,
+        56
+      ],
+      "visible": true,
+      "source": "V4 generated head"
+    },
+    "Head_Anchor_Reference": {
+      "file": "Saki_Miyanaga_V4_Parts/Head_Anchor_Reference.png",
+      "offset": [
+        895,
+        196
+      ],
+      "size": [
+        1186,
+        1246
+      ],
+      "visible": false,
+      "source": "V4 generated head"
+    }
+  },
+  "clipping": {
+    "Eye_R_Sclera": [
+      "Eye_R_Iris_Base",
+      "Eye_R_Highlight_Main"
+    ],
+    "Eye_L_Sclera": [
+      "Eye_L_Iris_Base",
+      "Eye_L_Highlight_Main"
+    ]
+  }
+}

@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宫永咲 V4 Live2D 实时骨骼物理预演 &amp; Cubism 枢轴调试器</title>
+  <style>
+    :root {
+      --bg: #131622;
+      --panel: #1b2030;
+      --card: #242a3d;
+      --border: #313954;
+      --accent: #e86b7d;
+      --accent-soft: rgba(232, 107, 125, 0.16);
+      --text: #eef2ff;
+      --muted: #98a3c4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+    #stage-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f1f4fb 100%);
+      transition: background 0.25s ease;
+      overflow: hidden;
+    }
+    #stage-wrap.bg-pink { background: radial-gradient(circle at 50% 35%, #fff7f9 0%, #ffe6ed 100%); }
+    #stage-wrap.bg-dark { background: radial-gradient(circle at 50% 35%, #24293d 0%, #141724 100%); }
+    #stage-wrap.bg-chroma { background: #00ff00; }
+    canvas#live-canvas {
+      max-width: 100%;
+      max-height: 100%;
+      cursor: grab;
+      user-select: none;
+    }
+    canvas#live-canvas:active { cursor: grabbing; }
+    .hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      z-index: 5;
+    }
+    .pill {
+      background: rgba(22, 26, 40, 0.82);
+      backdrop-filter: blur(8px);
+      color: #eef2ff;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+    .hud-bottom {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(22, 26, 40, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #d6deff;
+    }
+    #panel {
+      width: 340px;
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .panel-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-header h1 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .badge { font-size: 10px; background: var(--accent-soft); color: #ff99a8; padding: 2px 7px; border-radius: 999px; border: 1px solid rgba(232,107,125,0.35); }
+    .panel-header p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .panel-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .section h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #b7c2e2;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn {
+      background: #2f3750;
+      border: 1px solid #414c6e;
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #3b4564; }
+    .btn.shy-active { background: linear-gradient(135deg, #ef5f7c, #ff8ba0); border-color: #ff9fb1; box-shadow: 0 0 14px rgba(239,95,124,0.45); }
+    .btn.on { background: #4864b8; border-color: #6b88df; }
+    .slider-item { margin-bottom: 9px; }
+    .slider-item:last-child { margin-bottom: 0; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 3px; color: #dbe2f8; }
+    .slider-head span.val { font-family: ui-monospace, monospace; color: #90a6e8; font-size: 11px; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .loading-overlay {
+      position: absolute; inset: 0; background: rgba(19,22,34,0.88);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 20; gap: 10px; font-size: 14px;
+    }
+    .loading-overlay.hidden { display: none; }
+    .tiny-note { font-size: 11px; color: var(--muted); line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div id="stage-wrap">
+    <div id="loading" class="loading-overlay">
+      <div>正在加载宫永咲 V4 真实 57 层高清部件...</div>
+      <div id="load-progress" style="color:#ff99a8;font-size:12px;">0%</div>
+    </div>
+    <div class="hud-top">
+      <button class="pill active" id="cam-bust">半身特写视角</button>
+      <button class="pill" id="cam-full">全身完整视角</button>
+      <button class="pill" id="bg-white">纯白底</button>
+      <button class="pill" id="bg-pink">柔粉底</button>
+      <button class="pill" id="bg-dark">深色查边</button>
+      <button class="pill" id="bg-chroma">绿幕 (OBS)</button>
+    </div>
+    <canvas id="live-canvas"></canvas>
+    <div class="hud-bottom" id="status-bar">
+      移动鼠标测试九轴与眼球追踪 · 按 <b>F1</b> 一键切换软萌害羞/脸红 · 滚轮缩放画布
+    </div>
+  </div>
+
+  <aside id="panel">
+    <div class="panel-header">
+      <h1>宫永咲 V4 Live2D 预演器 <span class="badge">RigReady</span></h1>
+      <p>实时驱动 V4 PSD 真实分层 + 物理弹簧 + Cubism 枢轴标尺</p>
+    </div>
+    <div class="panel-body">
+      <div class="section">
+        <h2>一键状态与互动控制</h2>
+        <div class="btn-row">
+          <button class="btn" id="btn-shy">软萌害羞 / 脸红 (F1)</button>
+          <button class="btn on" id="btn-track">鼠标跟随: 开</button>
+          <button class="btn on" id="btn-autoblink">自然眨眼: 开</button>
+          <button class="btn" id="btn-mic">🎤 麦克风口型</button>
+          <button class="btn" id="btn-pivots">🎯 Cubism 枢轴点</button>
+          <button class="btn" id="btn-reset">重置全部参数</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>头部与身体九轴</h2>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamAngleX (左右转头)</span><span class="val" id="v-angleX">0.0</span></div>
+          <input type="range" id="s-angleX" min="-30" max="30" step="0.5" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamAngleY (抬头低头)</span><span class="val" id="v-angleY">0.0</span></div>
+          <input type="range" id="s-angleY" min="-30" max="30" step="0.5" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamAngleZ (歪头)</span><span class="val" id="v-angleZ">0.0</span></div>
+          <input type="range" id="s-angleZ" min="-30" max="30" step="0.5" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamBodyAngleX (转身)</span><span class="val" id="v-bodyX">0.0</span></div>
+          <input type="range" id="s-bodyX" min="-10" max="10" step="0.2" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamBodyAngleZ (摆胯)</span><span class="val" id="v-bodyZ">0.0</span></div>
+          <input type="range" id="s-bodyZ" min="-10" max="10" step="0.2" value="0" />
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>眼部、视线与高清口腔</h2>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamEyeOpen (双眼开合)</span><span class="val" id="v-eyeOpen">1.00</span></div>
+          <input type="range" id="s-eyeOpen" min="0" max="1" step="0.02" value="1" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamEyeBallX (视线左右)</span><span class="val" id="v-eyeX">0.00</span></div>
+          <input type="range" id="s-eyeX" min="-1" max="1" step="0.02" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamEyeBallY (视线上下)</span><span class="val" id="v-eyeY">0.00</span></div>
+          <input type="range" id="s-eyeY" min="-1" max="1" step="0.02" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamMouthOpenY (嘴部开合)</span><span class="val" id="v-mouthOpen">0.00</span></div>
+          <input type="range" id="s-mouthOpen" min="0" max="1" step="0.02" value="0" />
+        </div>
+        <div class="slider-item">
+          <div class="slider-head"><span>ParamShyMode (害羞脸红强度)</span><span class="val" id="v-shy">0.00</span></div>
+          <input type="range" id="s-shy" min="0" max="1" step="0.02" value="0" />
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>多段物理实时状态</h2>
+        <div class="tiny-note" id="phys-readout">
+          呆毛 `Hair_Tuft_R` · 前发三缕 · 宽红领巾双垂片 · 三片式海军蓝短裙 实时 60FPS 二阶弹簧解算中。
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    const canvas = document.getElementById("live-canvas");
+    const ctx = canvas.getContext("2d");
+    const stageWrap = document.getElementById("stage-wrap");
+
+    // Offscreen scratch canvases for exact Sclera eye clipping!
+    const eyeClipL = document.createElement("canvas");
+    const eyeClipR = document.createElement("canvas");
+
+    let manifest = null;
+    const layerMap = {};
+
+    // Canonical Live2D Parameters
+    const params = {
+      angleX: 0, angleY: 0, angleZ: 0,
+      bodyX: 0, bodyZ: 0,
+      eyeOpen: 1, eyeX: 0, eyeY: 0,
+      mouthOpen: 0,
+      shy: 0, targetShy: 0,
+      breath: 0,
+    };
+
+    const opts = {
+      mouseTrack: true,
+      autoBlink: true,
+      showPivots: false,
+      cameraMode: "bust", // 'bust' or 'full'
+      zoom: 1.0,
+      panX: 0, panY: 0,
+    };
+
+    let mouseNX = 0, mouseNY = 0;
+    let blinkTimer = 2.8, blinkPhase = 0;
+
+    // 2nd-order dual-pendulum spring physics bank (s1 = mid-strand, s2 = delayed tip S-wave!)
+    function mkDualSpring(k1, d1, k2, d2) {
+      return { p1: 0, v1: 0, k1, d1, p2: 0, v2: 0, k2, d2 };
+    }
+    const springs = {
+      tuft:   mkDualSpring(145, 9.5,  180, 10.5), // High-bounce signature Saki tuft!
+      frontL: mkDualSpring(105, 11.2, 130, 12.0),
+      frontC: mkDualSpring(96,  10.4, 122, 11.4),
+      frontR: mkDualSpring(102, 11.5, 128, 12.2),
+      sideL:  mkDualSpring(82,  10.2, 108, 11.0),
+      sideR:  mkDualSpring(86,  10.6, 112, 11.4),
+      back:   mkDualSpring(72,  10.5, 95,  11.5),
+      scarfL: mkDualSpring(58,  7.4,  78,  8.2),
+      scarfR: mkDualSpring(64,  8.0,  84,  8.8),
+      skirtL: mkDualSpring(54,  8.4,  72,  9.2),
+      skirtC: mkDualSpring(50,  8.0,  68,  8.8),
+      skirtR: mkDualSpring(56,  8.8,  74,  9.5),
+    };
+
+    // Exact Anatomical Joint Pivots in 0.5x web coords (x2 = exact 3072x5504 PSD pixel coords!)
+    const PIVOTS = {
+      Hip_Root:       { x: 768, y: 1450, label: "Hip_Master_Warp (1536, 2900)" },
+      Waist_Body:     { x: 768, y: 1240, label: "UpperBody_Z_Rot (1536, 2480)" },
+      Neck_Base:      { x: 768, y: 645,  label: "Neck_Z_Rot (1536, 1290)" },
+      Head_Pivot:     { x: 768, y: 565,  label: "Head_Z_Rot (1536, 1130)" },
+      Tuft_Root:      { x: 588, y: 278,  label: "Hair_Tuft_R_Rot (1176, 556)" },
+      Scarf_Knot:     { x: 768, y: 846,  label: "Scarf_Phys_Root (1536, 1692)" },
+      Shoulder_R:     { x: 575, y: 740,  label: "Arm_R_Shoulder (1150, 1480)" },
+      Shoulder_L:     { x: 961, y: 740,  label: "Arm_L_Shoulder (1922, 1480)" },
+      Elbow_R:        { x: 515, y: 1125, label: "Arm_R_Elbow (1030, 2250)" },
+      Elbow_L:        { x: 1021,y: 1125, label: "Arm_L_Elbow (2042, 2250)" },
+      Wrist_R:        { x: 422, y: 1412, label: "Hand_R_Wrist (844, 2824)" },
+      Wrist_L:        { x: 1114,y: 1412, label: "Hand_L_Wrist (2228, 2824)" },
+      Skirt_Top:      { x: 768, y: 1240, label: "Skirt_Phys_Root (1536, 2480)" },
+      Knee_R:         { x: 658, y: 1860, label: "Leg_R_Knee (1316, 3720)" },
+      Knee_L:         { x: 878, y: 1860, label: "Leg_L_Knee (1756, 3720)" },
+    };
+
+    function stepDualSpring(s, target, dt) {
+      const acc1 = s.k1 * (target - s.p1) - s.d1 * s.v1;
+      s.v1 += acc1 * dt;
+      s.p1 += s.v1 * dt;
+      // Second pendulum lags behind first pendulum for genuine Live2D S-curve wave!
+      const acc2 = s.k2 * (s.p1 - s.p2) - s.d2 * s.v2;
+      s.v2 += acc2 * dt;
+      s.p2 += s.v2 * dt;
+    }
+
+    function resizeCanvas() {
+      const rect = stageWrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      canvas.style.width = rect.width + "px";
+      canvas.style.height = rect.height + "px";
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    async function init() {
+      const bust = "?v=" + Date.now();
+      const resp = await fetch("assets/manifest.json" + bust);
+      manifest = await resp.json();
+      eyeClipL.width = manifest.canvasW; eyeClipL.height = manifest.canvasH;
+      eyeClipR.width = manifest.canvasW; eyeClipR.height = manifest.canvasH;
+
+      let loaded = 0;
+      const total = manifest.layers.length;
+      await Promise.all(manifest.layers.map(item => new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          layerMap[item.id] = { ...item, img };
+          loaded++;
+          document.getElementById("load-progress").textContent = Math.round((loaded / total) * 100) + "%";
+          resolve();
+        };
+        img.onerror = () => resolve();
+        img.src = item.file + bust;
+      })));
+
+      document.getElementById("loading").classList.add("hidden");
+      requestAnimationFrame(loop);
+    }
+
+    function drawLayer(id, optsDraw = {}) {
+      const l = layerMap[id];
+      if (!l || !l.img) return;
+      const alpha = optsDraw.alpha !== undefined ? optsDraw.alpha : 1;
+      if (alpha <= 0.002) return;
+
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+      if (optsDraw.blend === "add" || l.blend === "add") ctx.globalCompositeOperation = "lighter";
+      else if (optsDraw.blend === "multiply" || l.blend === "multiply") ctx.globalCompositeOperation = "multiply";
+
+      const px = optsDraw.px !== undefined ? optsDraw.px : (l.x + l.w * 0.5);
+      const py = optsDraw.py !== undefined ? optsDraw.py : (l.y + l.h * 0.5);
+      ctx.translate(px + (optsDraw.dx || 0), py + (optsDraw.dy || 0));
+      if (optsDraw.rot) ctx.rotate(optsDraw.rot);
+      if (optsDraw.skewX) ctx.transform(1, 0, optsDraw.skewX, 1, 0, 0);
+      if (optsDraw.sx !== undefined || optsDraw.sy !== undefined) {
+        ctx.scale(optsDraw.sx !== undefined ? optsDraw.sx : 1, optsDraw.sy !== undefined ? optsDraw.sy : 1);
+      }
+      ctx.drawImage(l.img, l.x - px, l.y - py, l.w, l.h);
+      ctx.restore();
+    }
+
+    /**
+     * Live2D-style Multi-Strip Flexible Warp Deformer (Vertical root-locked bending):
+     * Locks crown/root region (t <= rigidTop) rigidly at (rootDx, rootDy) so crown hair
+     * pieces NEVER crack, gap, or step apart, while smoothly curving mid-strands and tips
+     * with 2-pendulum S-wave physics!
+     */
+    function drawFlexibleStrip(id, o = {}) {
+      const l = layerMap[id];
+      if (!l || !l.img) return;
+      const strips = o.strips || 24;
+      const rigidTop = o.rigidTop !== undefined ? o.rigidTop : 0.28;
+      const rootDx = o.rootDx || 0;
+      const rootDy = o.rootDy || 0;
+      const sway1 = o.sway1 || 0;
+      const sway2 = o.sway2 || 0;
+      const tipDx = o.tipDx || 0;
+      const tipDy = o.tipDy || 0;
+      const headSqueezeX = o.headSqueezeX || 1;
+      const squeezeCenterX = o.squeezeCenterX !== undefined ? o.squeezeCenterX : 768;
+
+      const srcW = l.img.naturalWidth || l.w;
+      const srcH = l.img.naturalHeight || l.h;
+      const sh = srcH / strips;
+      const dh = l.h / strips;
+
+      ctx.save();
+      if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
+      for (let i = 0; i < strips; i++) {
+        const t = (i + 0.5) / strips;
+        let bx = 0, by = 0;
+        if (t > rigidTop) {
+          const u = (t - rigidTop) / (1 - rigidTop);
+          const u1 = Math.pow(u, 1.65);
+          const u2 = Math.pow(u, 2.55);
+          bx = u1 * sway1 + (u2 - 0.35 * u1) * sway2 + Math.pow(u, 1.35) * tipDx;
+          by = -Math.abs(bx) * 0.12 + u1 * tipDy;
+        }
+        const sy = i * sh;
+        const dy = l.y + i * dh;
+        const overlap = i < strips - 1 ? 1.35 : 0;
+        // Apply unified cranial horizontal perspective around head center
+        const dxCenter = (l.x - squeezeCenterX) * headSqueezeX + squeezeCenterX;
+        const drawW = l.w * headSqueezeX;
+        ctx.drawImage(
+          l.img,
+          0, sy, srcW, Math.min(srcH - sy, sh + (i < strips - 1 ? 1.2 : 0)),
+          dxCenter + rootDx + bx, dy + rootDy + by, drawW, dh + overlap
+        );
+      }
+      ctx.restore();
+    }
+
+    /**
+     * Root-locked horizontal flexible bend for Saki's signature viewer-left pointing tuft (`Hair_Tuft_R`):
+     * Right side of image (x -> 1) is the scalp root locked seamlessly inside `Hair_Side_Outer_R`;
+     * Left side (x -> 0) is the free pointed tip that bounces elastically up/down with S-wave inertia!
+     */
+    function drawFlexibleTuft(id, o = {}) {
+      const l = layerMap[id];
+      if (!l || !l.img) return;
+      const strips = 22;
+      const rootDx = o.rootDx || 0;
+      const rootDy = o.rootDy || 0;
+      const bounce1 = o.bounce1 || 0;
+      const bounce2 = o.bounce2 || 0;
+      const stretchX = o.stretchX !== undefined ? o.stretchX : 1;
+      const headSqueezeX = o.headSqueezeX || 1;
+      const squeezeCenterX = o.squeezeCenterX !== undefined ? o.squeezeCenterX : 768;
+
+      const srcW = l.img.naturalWidth || l.w;
+      const srcH = l.img.naturalHeight || l.h;
+      const sw = srcW / strips;
+      const dw = (l.w * headSqueezeX * stretchX) / strips;
+      // Anchor tuft's RIGHT edge (scalp root!) identically to Hair_Side_Outer_R!
+      const rootEdgeX = (l.x + l.w - squeezeCenterX) * headSqueezeX + squeezeCenterX + rootDx;
+
+      ctx.save();
+      for (let i = 0; i < strips; i++) {
+        // u=0 at right root edge (i = strips-1), u=1 at free left pointed tip (i = 0)
+        const u = 1 - (i + 0.5) / strips;
+        let by = 0, bx = 0;
+        if (u > 0.16) {
+          const s = (u - 0.16) / 0.84;
+          const s1 = Math.pow(s, 1.7);
+          const s2 = Math.pow(s, 2.5);
+          by = s1 * bounce1 + (s2 - 0.3 * s1) * bounce2;
+          bx = -Math.abs(by) * 0.14;
+        }
+        const sx = i * sw;
+        const dx = rootEdgeX - (strips - i) * dw;
+        const overlap = i < strips - 1 ? 1.3 : 0;
+        ctx.drawImage(
+          l.img,
+          sx, 0, Math.min(srcW - sx, sw + (i < strips - 1 ? 1.2 : 0)), srcH,
+          dx + bx, l.y + rootDy + by, dw + overlap, l.h
+        );
+      }
+      ctx.restore();
+    }
+
+    function drawClippedEye(side, eyeOpenEff, ax, ay, shyVal) {
+      const sclera = layerMap[`Eye_${side}_Sclera`];
+      const iris = layerMap[`Eye_${side}_Iris_Base`];
+      const hl = layerMap[`Eye_${side}_Highlight_Main`];
+      const lash = layerMap[`Eye_${side}_Eyelash_Upper`];
+      const closed = layerMap[`Eye_${side}_Closed`];
+      const tear = layerMap[`Shy_Eye_TearGlow_${side}`];
+      if (!sclera || !iris || !lash) return;
+
+      const cx = sclera.x + sclera.w * 0.5;
+      const cy = sclera.y + sclera.h * 0.52;
+      // Perspective width squash for 9-axis head turn!
+      const perspX = side === "L" ? (1 - ax * 0.0035) : (1 + ax * 0.0035);
+      const shiftX = ax * 1.15;
+      const shiftY = -ay * 0.85;
+
+      // Crossfade open eye -> V4 native `Eye_Closed` seamlessly below 0.22 open!
+      const openAlpha = Math.max(0, Math.min(1, (eyeOpenEff - 0.14) / 0.18));
+      const closeAlpha = 1 - openAlpha;
+
+      if (openAlpha > 0.01) {
+        const scratch = side === "L" ? eyeClipL : eyeClipR;
+        const sctx = scratch.getContext("2d");
+        const pad = 40;
+        const bx = Math.max(0, Math.floor(sclera.x - pad));
+        const by = Math.max(0, Math.floor(sclera.y - pad));
+        const bw = Math.ceil(sclera.w + pad * 2);
+        const bh = Math.ceil(sclera.h + pad * 2);
+        sctx.clearRect(bx, by, bw, bh);
+
+        // 1. Draw Sclera as alpha clip mask
+        sctx.save();
+        sctx.globalCompositeOperation = "source-over";
+        sctx.drawImage(sclera.img, sclera.x, sclera.y, sclera.w, sclera.h);
+
+        // 2. Clip Iris & Highlight & Shy Tear inside Sclera!
+        sctx.globalCompositeOperation = "source-atop";
+        const gazeX = params.eyeX * 14;
+        const gazeY = -params.eyeY * 10;
+        // Slight inward adorable shy eye convergence when blushing!
+        const shyConv = (side === "L" ? -1 : 1) * shyVal * 2.2;
+        sctx.drawImage(iris.img, iris.x + gazeX + shyConv, iris.y + gazeY, iris.w, iris.h);
+        if (hl) {
+          sctx.drawImage(hl.img, hl.x + gazeX * 0.65 + shyConv, hl.y + gazeY * 0.65, hl.w, hl.h);
+        }
+        if (tear && shyVal > 0.01) {
+          sctx.save();
+          sctx.globalAlpha = shyVal * 0.92;
+          sctx.globalCompositeOperation = "lighter";
+          sctx.drawImage(tear.img, tear.x + gazeX * 0.4, tear.y + gazeY * 0.4, tear.w, tear.h);
+          sctx.restore();
+        }
+        sctx.restore();
+
+        // Draw clipped eyeball with vertical blink squash & 9-axis perspective
+        ctx.save();
+        ctx.globalAlpha *= openAlpha;
+        ctx.translate(cx + shiftX, cy + shiftY);
+        ctx.scale(perspX, Math.max(0.18, eyeOpenEff));
+        ctx.drawImage(scratch, bx, by, bw, bh, bx - cx, by - cy, bw, bh);
+        ctx.restore();
+
+        // Draw upper eyelash bowing gently downward with blink
+        drawLayer(`Eye_${side}_Eyelash_Upper`, {
+          px: cx, py: cy,
+          dx: shiftX, dy: shiftY + (1 - eyeOpenEff) * 14,
+          sx: perspX, sy: 0.45 + 0.55 * eyeOpenEff,
+          alpha: openAlpha,
+        });
+      }
+
+      if (closeAlpha > 0.01 && closed) {
+        drawLayer(`Eye_${side}_Closed`, {
+          px: cx, py: cy + 8,
+          dx: shiftX, dy: shiftY + 2,
+          sx: perspX, sy: 1,
+          alpha: closeAlpha,
+        });
+      }
+    }
+
+    function drawPivotsOverlay() {
+      ctx.save();
+      for (const [k, p] of Object.entries(PIVOTS)) {
+        ctx.strokeStyle = "#ff2e55";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(p.x - 14, p.y); ctx.lineTo(p.x + 14, p.y);
+        ctx.moveTo(p.x, p.y - 14); ctx.lineTo(p.x, p.y + 14);
+        ctx.stroke();
+        // Place left-side labels to the left of crosshair so symmetric joints never collide!
+        const isLeftCol = k.endsWith("_R") || k === "Tuft_Root";
+        const boxW = 246;
+        const bx = isLeftCol ? (p.x - 16 - boxW) : (p.x + 16);
+        ctx.fillStyle = "rgba(20,24,38,0.88)";
+        ctx.fillRect(bx, p.y - 14, boxW, 26);
+        ctx.fillStyle = "#ffcfd8";
+        ctx.font = "bold 14px ui-monospace, monospace";
+        ctx.fillText(p.label, bx + 6, p.y + 4);
+      }
+      ctx.restore();
+    }
+
+    let lastTime = performance.now();
+    let audioAnalyser = null, audioData = null;
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      // 1. Breath cycle (3.6s calm anime breathing)
+      params.breath = 0.5 + 0.5 * Math.sin(now * 0.00175);
+
+      // 2. Smooth Shy Mode transition (0.35s matching Shy_Blush.exp3.json!)
+      params.shy += (params.targetShy - params.shy) * Math.min(1, dt * 8.5);
+      document.getElementById("s-shy").value = params.shy.toFixed(2);
+      document.getElementById("v-shy").textContent = params.shy.toFixed(2);
+
+      // 3. Mouse tracking smooth interpolation
+      if (opts.mouseTrack) {
+        const tAX = mouseNX * 26;
+        const tAY = -mouseNY * 20;
+        const tAZ = mouseNX * 8;
+        const tBX = mouseNX * 7.5;
+        const tBZ = mouseNX * 5.0;
+        params.angleX += (tAX - params.angleX) * Math.min(1, dt * 7);
+        params.angleY += (tAY - params.angleY) * Math.min(1, dt * 7);
+        params.angleZ += (tAZ - params.angleZ) * Math.min(1, dt * 6);
+        params.bodyX  += (tBX - params.bodyX)  * Math.min(1, dt * 5);
+        params.bodyZ  += (tBZ - params.bodyZ)  * Math.min(1, dt * 5);
+        params.eyeX   += (mouseNX * 0.9 - params.eyeX) * Math.min(1, dt * 12);
+        params.eyeY   += (-mouseNY * 0.8 - params.eyeY) * Math.min(1, dt * 12);
+        syncSlidersFromParams();
+      }
+
+      // 4. Optional Microphone real-time Lip Sync
+      if (audioAnalyser && audioData) {
+        audioAnalyser.getByteTimeDomainData(audioData);
+        let sum = 0;
+        for (let i = 0; i < audioData.length; i++) {
+          const v = (audioData[i] - 128) / 128;
+          sum += v * v;
+        }
+        const rms = Math.sqrt(sum / audioData.length);
+        const targetMouth = Math.min(1, Math.max(0, (rms - 0.015) * 9.5));
+        params.mouthOpen += (targetMouth - params.mouthOpen) * Math.min(1, dt * 18);
+        document.getElementById("s-mouthOpen").value = params.mouthOpen.toFixed(2);
+        document.getElementById("v-mouthOpen").textContent = params.mouthOpen.toFixed(2);
+      }
+
+      // 5. Auto-Blink timer
+      let eyeOpenEff = params.eyeOpen;
+      if (opts.autoBlink) {
+        blinkTimer -= dt;
+        if (blinkTimer <= 0 && blinkPhase === 0) blinkPhase = 0.001;
+        if (blinkPhase > 0) {
+          blinkPhase += dt * 6.2;
+          const bWave = blinkPhase < 1 ? (1 - blinkPhase) : (blinkPhase - 1);
+          eyeOpenEff = Math.min(eyeOpenEff, Math.max(0, bWave));
+          if (blinkPhase >= 2) {
+            blinkPhase = 0;
+            blinkTimer = 2.4 + Math.random() * 3.2;
+          }
+        }
+      }
+
+      // 6. Step dual-pendulum springs driven by head/body velocity & angle + gentle breath breeze!
+      const headSwayTarget = -(params.angleZ * 1.45 + params.angleX * 0.42) + Math.sin(now * 0.0022) * 2.2;
+      const tuftBounceTarget = -(params.angleZ * 1.15 - params.angleY * 0.65) + (params.breath - 0.5) * 8.0 + Math.sin(now * 0.0031) * 2.5;
+      const bodySwayTarget = -(params.bodyZ * 2.4 + params.bodyX * 0.95);
+      stepDualSpring(springs.tuft,   tuftBounceTarget, dt);
+      stepDualSpring(springs.frontL, headSwayTarget * 0.62, dt);
+      stepDualSpring(springs.frontC, headSwayTarget * 0.72, dt);
+      stepDualSpring(springs.frontR, headSwayTarget * 0.60, dt);
+      stepDualSpring(springs.sideL,  headSwayTarget * 0.88, dt);
+      stepDualSpring(springs.sideR,  headSwayTarget * 0.90, dt);
+      stepDualSpring(springs.back,   headSwayTarget * 0.52, dt);
+      stepDualSpring(springs.scarfL, bodySwayTarget * 1.15 + Math.sin(now * 0.0019) * 3.5, dt);
+      stepDualSpring(springs.scarfR, bodySwayTarget * 1.05 + Math.cos(now * 0.0017) * 3.5, dt);
+      stepDualSpring(springs.skirtL, bodySwayTarget * 1.15, dt);
+      stepDualSpring(springs.skirtC, bodySwayTarget * 0.72, dt);
+      stepDualSpring(springs.skirtR, bodySwayTarget * 1.18, dt);
+
+      // 7. Render Full Hierarchy!
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+
+      const cw = manifest.canvasW, ch = manifest.canvasH;
+      let baseScale, focusX = cw * 0.5, focusY = ch * 0.5;
+      if (opts.cameraMode === "bust") {
+        baseScale = (canvas.height / 1420) * opts.zoom;
+        focusY = 675;
+      } else {
+        baseScale = (canvas.height / (ch * 1.09)) * opts.zoom;
+        focusY = ch * 0.49;
+      }
+      ctx.translate(canvas.width * 0.5 + opts.panX, canvas.height * 0.5 + opts.panY);
+      ctx.scale(baseScale, baseScale);
+      ctx.translate(-focusX, -focusY);
+
+      const ax = params.angleX, ay = params.angleY, az = params.angleZ;
+      const bx = params.bodyX, bz = params.bodyZ;
+      const breathY = -params.breath * 8.5;
+      const headRad = (az * Math.PI) / 180;
+      const bodyRad = (bz * Math.PI) / 180;
+
+      // ---- LOWER BODY & LEGS (Anchored at shoes, gentle hip sway) ----
+      drawLayer("Shoe_R");
+      drawLayer("Shoe_L");
+      drawLayer("Sock_R", { px: 658, py: 2510, skewX: bz * 0.0012 });
+      drawLayer("Sock_L", { px: 878, py: 2510, skewX: bz * 0.0012 });
+      drawLayer("Thigh_Bare_R", { px: 658, py: 2100, skewX: bz * 0.002, dy: breathY * 0.25 });
+      drawLayer("Thigh_Bare_L", { px: 878, py: 2100, skewX: bz * 0.002, dy: breathY * 0.25 });
+
+      // ---- HIP & UPPER BODY TRANSFORM ----
+      ctx.save();
+      ctx.translate(PIVOTS.Waist_Body.x + bx * 1.6, PIVOTS.Waist_Body.y + breathY * 0.45);
+      ctx.rotate(bodyRad * 0.65);
+      ctx.translate(-PIVOTS.Waist_Body.x, -PIVOTS.Waist_Body.y);
+
+      // Unified cranial root shift shared by ALL crown hair panels so ZERO gaps/steps can EVER occur!
+      const crownRootDx = ax * 0.45;
+      const crownRootDy = -ay * 0.30;
+      const headSqX = 1 - Math.abs(ax) * 0.0018;
+
+      // Hair_Back sits behind torso/collar, anchored identically to Head_Pivot with smooth flexible nape tips!
+      ctx.save();
+      ctx.translate(PIVOTS.Head_Pivot.x + ax * 0.45, PIVOTS.Head_Pivot.y + breathY * 0.55 - ay * 0.35);
+      ctx.rotate(headRad);
+      ctx.translate(-PIVOTS.Head_Pivot.x, -PIVOTS.Head_Pivot.y);
+      drawFlexibleStrip("Hair_Back", {
+        rigidTop: 0.42,
+        rootDx: crownRootDx * 0.85,
+        rootDy: crownRootDy * 0.85,
+        tipDx: -ax * 0.55,
+        tipDy: ay * 0.25,
+        sway1: springs.back.p1 * 0.55,
+        sway2: springs.back.p2 * 0.65,
+        headSqueezeX: headSqX,
+      });
+      ctx.restore();
+
+      // 3-Piece Navy Double-Striped Skirt with root-locked flexible panel bending!
+      drawFlexibleStrip("Skirt_Panel_R", { rigidTop: 0.14, sway1: springs.skirtR.p1 * 0.9,  sway2: springs.skirtR.p2 * 1.1 });
+      drawFlexibleStrip("Skirt_Panel_L", { rigidTop: 0.14, sway1: springs.skirtL.p1 * 0.9,  sway2: springs.skirtL.p2 * 1.1 });
+      drawFlexibleStrip("Skirt_Center",  { rigidTop: 0.14, sway1: springs.skirtC.p1 * 0.55, sway2: springs.skirtC.p2 * 0.7 });
+
+      // Arms (3-segment chain: Upper -> Lower -> Hand) + Short Sleeves
+      const armBreathRot = (params.breath - 0.5) * 0.028;
+      // Right Arm (viewer left)
+      ctx.save();
+      ctx.translate(PIVOTS.Shoulder_R.x, PIVOTS.Shoulder_R.y);
+      ctx.rotate(armBreathRot - bz * 0.008);
+      ctx.translate(-PIVOTS.Shoulder_R.x, -PIVOTS.Shoulder_R.y);
+      drawLayer("Arm_Upper_R");
+      ctx.save();
+      ctx.translate(PIVOTS.Elbow_R.x, PIVOTS.Elbow_R.y);
+      ctx.rotate(armBreathRot * 0.7);
+      ctx.translate(-PIVOTS.Elbow_R.x, -PIVOTS.Elbow_R.y);
+      drawLayer("Arm_Lower_R");
+      drawLayer("Hand_R", { px: PIVOTS.Wrist_R.x, py: PIVOTS.Wrist_R.y, rot: armBreathRot * 1.1 });
+      ctx.restore();
+      ctx.restore();
+
+      // Left Arm (viewer right)
+      ctx.save();
+      ctx.translate(PIVOTS.Shoulder_L.x, PIVOTS.Shoulder_L.y);
+      ctx.rotate(-armBreathRot - bz * 0.008);
+      ctx.translate(-PIVOTS.Shoulder_L.x, -PIVOTS.Shoulder_L.y);
+      drawLayer("Arm_Upper_L");
+      ctx.save();
+      ctx.translate(PIVOTS.Elbow_L.x, PIVOTS.Elbow_L.y);
+      ctx.rotate(-armBreathRot * 0.7);
+      ctx.translate(-PIVOTS.Elbow_L.x, -PIVOTS.Elbow_L.y);
+      drawLayer("Arm_Lower_L");
+      drawLayer("Hand_L", { px: PIVOTS.Wrist_L.x, py: PIVOTS.Wrist_L.y, rot: -armBreathRot * 1.1 });
+      ctx.restore();
+      ctx.restore();
+
+      // Summer Short-Sleeve Blouse, Neck & Crimson Neckerchief
+      drawLayer("Sleeve_Short_R", { px: PIVOTS.Shoulder_R.x, py: PIVOTS.Shoulder_R.y, rot: armBreathRot * 0.65 });
+      drawLayer("Sleeve_Short_L", { px: PIVOTS.Shoulder_L.x, py: PIVOTS.Shoulder_L.y, rot: -armBreathRot * 0.65 });
+      drawLayer("Sailor_Blouse_Torso", { px: 768, py: 960, sx: 1 + params.breath * 0.008, sy: 1 + params.breath * 0.006 });
+      drawLayer("Neck_Collarbone_Continuation");
+      drawLayer("Neck_Skin", { px: PIVOTS.Neck_Base.x, py: PIVOTS.Neck_Base.y, rot: headRad * 0.25 });
+      drawLayer("Sailor_Collar", { dy: breathY * 0.35 });
+      drawLayer("Scarf_Loop", { dy: breathY * 0.35 });
+      drawFlexibleStrip("Scarf_Tail_R", { rigidTop: 0.12, rootDy: breathY * 0.35, sway1: springs.scarfR.p1 * 0.95, sway2: springs.scarfR.p2 * 1.25 });
+      drawFlexibleStrip("Scarf_Tail_L", { rigidTop: 0.12, rootDy: breathY * 0.35, sway1: springs.scarfL.p1 * 0.95, sway2: springs.scarfL.p2 * 1.25 });
+      drawLayer("Scarf_Knot", { dy: breathY * 0.38 });
+
+      // ---- HEAD MASTER TRANSFORM (9-Axis Parallax + Physics + Shy Pack) ----
+      ctx.save();
+      ctx.translate(PIVOTS.Head_Pivot.x + ax * 0.45, PIVOTS.Head_Pivot.y + breathY * 0.55 - ay * 0.35);
+      ctx.rotate(headRad);
+      ctx.translate(-PIVOTS.Head_Pivot.x, -PIVOTS.Head_Pivot.y);
+
+      // Ears (opposite parallax depth during head turn!)
+      drawLayer("Ear_R", { dx: -ax * 0.35, dy: ay * 0.25, sx: 1 + ax * 0.004 });
+      drawLayer("Ear_L", { dx: -ax * 0.35, dy: ay * 0.25, sx: 1 - ax * 0.004 });
+
+      // Face_Base (clean filled forehead!)
+      drawLayer("Face_Base", { px: 768, py: 440, dx: ax * 0.45, dy: -ay * 0.35, sx: 1 - Math.abs(ax) * 0.0012 });
+
+      // Nose (15% extra parallax for true 3D nose bridge height!)
+      drawLayer("Nose_Point", { dx: ax * 1.45, dy: -ay * 1.05 });
+
+      // Mouth (seamless switch between V4 Mouth_Closed & HD Mouth_Open_Alternative!)
+      const mOpen = params.mouthOpen;
+      const mx = ax * 1.18, my = -ay * 0.82;
+      if (mOpen < 0.14) {
+        drawLayer("Mouth_Closed", { dx: mx, dy: my, sy: 1 + mOpen * 0.4 });
+      } else {
+        const mScaleY = Math.max(0.28, mOpen * 1.15);
+        const mScaleX = 0.85 + 0.22 * Math.sin(mOpen * Math.PI * 0.5);
+        drawLayer("Mouth_Cavity", { px: 768, py: 520, dx: mx, dy: my, sx: mScaleX, sy: mScaleY });
+        drawLayer("Mouth_Tongue", { px: 768, py: 526, dx: mx, dy: my + (1 - mOpen) * -4, sx: mScaleX * 0.95, sy: mScaleY });
+        drawLayer("Mouth_Teeth",  { px: 768, py: 515, dx: mx, dy: my, sx: mScaleX, sy: Math.min(1, mScaleY * 1.2) });
+      }
+
+      // Clipped Left & Right Eyes (exact V4 Sclera mask + Iris gaze + Eye_Closed switch!)
+      drawClippedEye("R", eyeOpenEff, ax, ay, params.shy);
+      drawClippedEye("L", eyeOpenEff, ax, ay, params.shy);
+
+      // Soft Cute Shy / Blush Face Pack (naturally sits UNDER bangs & side hair!)
+      if (params.shy > 0.005) {
+        drawLayer("Shy_Blush",       { dx: ax * 1.05, dy: -ay * 0.72, alpha: params.shy * 0.95 });
+        drawLayer("Shy_Blush_Lines", { dx: ax * 1.12, dy: -ay * 0.76, alpha: params.shy * 0.92 });
+      }
+
+      // Full-length Welded Side Hair + Root-Locked Signature Pointed Tuft (ZERO crown cracks, ZERO cut-off tips!)
+      drawFlexibleStrip("Hair_Side_Outer_R", {
+        rigidTop: 0.32,
+        rootDx: crownRootDx,
+        rootDy: crownRootDy,
+        tipDx: ax * 0.12,
+        tipDy: -ay * 0.18,
+        sway1: springs.sideR.p1 * 0.72,
+        sway2: springs.sideR.p2 * 0.95,
+        headSqueezeX: headSqX,
+      });
+      drawFlexibleStrip("Hair_Side_Outer_L", {
+        rigidTop: 0.32,
+        rootDx: crownRootDx,
+        rootDy: crownRootDy,
+        tipDx: ax * 0.12,
+        tipDy: -ay * 0.18,
+        sway1: springs.sideL.p1 * 0.72,
+        sway2: springs.sideL.p2 * 0.95,
+        headSqueezeX: headSqX,
+      });
+      // Signature Viewer-Left Pointed Tuft: scalp root stays welded inside Side_Outer_R while tip bounces elastically!
+      const tuftStretch = Math.max(0.84, Math.min(1.12, 1 + ax * 0.0045));
+      drawFlexibleTuft("Hair_Tuft_R", {
+        rootDx: crownRootDx,
+        rootDy: crownRootDy,
+        stretchX: tuftStretch,
+        bounce1: springs.tuft.p1 * 0.85,
+        bounce2: springs.tuft.p2 * 1.15,
+        headSqueezeX: headSqX,
+      });
+
+      // Front Bangs (3 strands: Crown root 100% unified with Side Hair; tips curve smoothly with face parallax + S-wave!)
+      drawFlexibleStrip("Hair_Front_R", {
+        rigidTop: 0.34,
+        rootDx: crownRootDx,
+        rootDy: crownRootDy,
+        tipDx: ax * 0.58,
+        tipDy: -ay * 0.42,
+        sway1: springs.frontR.p1 * 0.65,
+        sway2: springs.frontR.p2 * 0.85,
+        headSqueezeX: headSqX,
+      });
+      drawFlexibleStrip("Hair_Front_L", {
+        rigidTop: 0.34,
+        rootDx: crownRootDx,
+        rootDy: crownRootDy,
+        tipDx: ax * 0.58,
+        tipDy: -ay * 0.42,
+        sway1: springs.frontL.p1 * 0.65,
+        sway2: springs.frontL.p2 * 0.85,
+        headSqueezeX: headSqX,
+      });
+      drawFlexibleStrip("Hair_Front_Center", {
+        rigidTop: 0.32,
+        rootDx: crownRootDx,
+        rootDy: crownRootDy,
+        tipDx: ax * 0.68,
+        tipDy: -ay * 0.48,
+        sway1: springs.frontC.p1 * 0.72,
+        sway2: springs.frontC.p2 * 0.95,
+        headSqueezeX: headSqX,
+      });
+
+      // Canonical See-Through-Bangs Eyebrows (tilt gently into cute shy '八字眉' when ShyMode > 0!)
+      drawLayer("Brow_R", { dx: ax * 1.18, dy: -ay * 0.82 + params.shy * 6, rot: -params.shy * 0.14 });
+      drawLayer("Brow_L", { dx: ax * 1.18, dy: -ay * 0.82 + params.shy * 6, rot:  params.shy * 0.14 });
+
+      // Cute Floating Shy Steam Puffs above temples!
+      if (params.shy > 0.01) {
+        const floatY = -params.shy * 14 - Math.sin(now * 0.005) * 4;
+        drawLayer("Shy_Steam_Puffs", { dx: ax * 0.8, dy: -ay * 0.5 + floatY, alpha: params.shy * 0.95 });
+      }
+
+      ctx.restore(); // End Head
+      ctx.restore(); // End Upper Body
+
+      if (opts.showPivots) drawPivotsOverlay();
+      ctx.restore();
+
+      requestAnimationFrame(loop);
+    }
+
+    // ---- UI Bindings ----
+    function bindSlider(id, key, digits = 1) {
+      const el = document.getElementById("s-" + id);
+      const vl = document.getElementById("v-" + id);
+      el.addEventListener("input", () => {
+        if (["angleX", "angleY", "angleZ", "bodyX", "bodyZ", "eyeX", "eyeY"].includes(key)) {
+          opts.mouseTrack = false;
+          document.getElementById("btn-track").classList.remove("on");
+          document.getElementById("btn-track").textContent = "鼠标跟随: 关";
+        }
+        const val = parseFloat(el.value);
+        params[key] = val;
+        if (key === "shy") params.targetShy = val;
+        vl.textContent = val.toFixed(digits);
+      });
+    }
+    bindSlider("angleX", "angleX", 1);
+    bindSlider("angleY", "angleY", 1);
+    bindSlider("angleZ", "angleZ", 1);
+    bindSlider("bodyX", "bodyX", 1);
+    bindSlider("bodyZ", "bodyZ", 1);
+    bindSlider("eyeOpen", "eyeOpen", 2);
+    bindSlider("eyeX", "eyeX", 2);
+    bindSlider("eyeY", "eyeY", 2);
+    bindSlider("mouthOpen", "mouthOpen", 2);
+    bindSlider("shy", "shy", 2);
+
+    function syncSlidersFromParams() {
+      [["angleX",1],["angleY",1],["angleZ",1],["bodyX",1],["bodyZ",1],["eyeX",2],["eyeY",2],["shy",2]].forEach(([k,d]) => {
+        document.getElementById("s-" + k).value = params[k];
+        document.getElementById("v-" + k).textContent = params[k].toFixed(d);
+      });
+    }
+
+    function toggleShy() {
+      params.targetShy = params.targetShy > 0.5 ? 0 : 1;
+      document.getElementById("btn-shy").classList.toggle("shy-active", params.targetShy > 0.5);
+    }
+    document.getElementById("btn-shy").addEventListener("click", toggleShy);
+    window.addEventListener("keydown", e => {
+      if (e.key === "F1") { e.preventDefault(); toggleShy(); }
+    });
+
+    document.getElementById("btn-track").addEventListener("click", (e) => {
+      opts.mouseTrack = !opts.mouseTrack;
+      e.target.classList.toggle("on", opts.mouseTrack);
+      e.target.textContent = "鼠标跟随: " + (opts.mouseTrack ? "开" : "关");
+    });
+
+    document.getElementById("btn-autoblink").addEventListener("click", (e) => {
+      opts.autoBlink = !opts.autoBlink;
+      e.target.classList.toggle("on", opts.autoBlink);
+      e.target.textContent = "自然眨眼: " + (opts.autoBlink ? "开" : "关");
+    });
+
+    document.getElementById("btn-pivots").addEventListener("click", (e) => {
+      opts.showPivots = !opts.showPivots;
+      e.target.classList.toggle("on", opts.showPivots);
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      Object.assign(params, { angleX:0, angleY:0, angleZ:0, bodyX:0, bodyZ:0, eyeOpen:1, eyeX:0, eyeY:0, mouthOpen:0, shy:0, targetShy:0 });
+      opts.zoom = 1.0; opts.panX = 0; opts.panY = 0;
+      document.getElementById("btn-shy").classList.remove("shy-active");
+      syncSlidersFromParams();
+      document.getElementById("s-eyeOpen").value = 1; document.getElementById("v-eyeOpen").textContent = "1.00";
+      document.getElementById("s-mouthOpen").value = 0; document.getElementById("v-mouthOpen").textContent = "0.00";
+    });
+
+    document.getElementById("btn-mic").addEventListener("click", async (e) => {
+      if (audioAnalyser) {
+        audioAnalyser = null; audioData = null;
+        e.target.classList.remove("on");
+        e.target.textContent = "🎤 麦克风口型";
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const src = ac.createMediaStreamSource(stream);
+        audioAnalyser = ac.createAnalyser();
+        audioAnalyser.fftSize = 256;
+        src.connect(audioAnalyser);
+        audioData = new Uint8Array(audioAnalyser.fftSize);
+        e.target.classList.add("on");
+        e.target.textContent = "🎤 口型追踪中";
+      } catch (err) {
+        alert("无法访问麦克风，请检查浏览器权限或使用滑块手动测试口型。");
+      }
+    });
+
+    // Camera & Background pills
+    document.getElementById("cam-bust").addEventListener("click", () => {
+      opts.cameraMode = "bust"; opts.zoom = 1; opts.panX = 0; opts.panY = 0;
+      document.getElementById("cam-bust").classList.add("active");
+      document.getElementById("cam-full").classList.remove("active");
+    });
+    document.getElementById("cam-full").addEventListener("click", () => {
+      opts.cameraMode = "full"; opts.zoom = 1; opts.panX = 0; opts.panY = 0;
+      document.getElementById("cam-full").classList.add("active");
+      document.getElementById("cam-bust").classList.remove("active");
+    });
+    ["white", "pink", "dark", "chroma"].forEach(bg => {
+      document.getElementById("bg-" + bg).addEventListener("click", () => {
+        stageWrap.className = bg === "white" ? "" : ("bg-" + bg);
+        ["white", "pink", "dark", "chroma"].forEach(k => document.getElementById("bg-" + k).classList.toggle("active", k === bg));
+      });
+    });
+
+    // Stage mouse tracking & wheel zoom & drag pan
+    let dragging = false, dragSX = 0, dragSY = 0;
+    stageWrap.addEventListener("mousemove", e => {
+      const rect = stageWrap.getBoundingClientRect();
+      mouseNX = Math.max(-1, Math.min(1, ((e.clientX - rect.left) / rect.width) * 2 - 1));
+      mouseNY = Math.max(-1, Math.min(1, ((e.clientY - rect.top) / rect.height) * 2 - 1));
+      if (dragging) {
+        opts.panX += e.clientX - dragSX;
+        opts.panY += e.clientY - dragSY;
+        dragSX = e.clientX; dragSY = e.clientY;
+      }
+    });
+    canvas.addEventListener("mousedown", e => { dragging = true; dragSX = e.clientX; dragSY = e.clientY; });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    stageWrap.addEventListener("wheel", e => {
+      e.preventDefault();
+      opts.zoom = Math.max(0.45, Math.min(2.8, opts.zoom * (e.deltaY < 0 ? 1.08 : 0.92)));
+    }, { passive: false });
+
+    init();
+  </script>
+</body>
+</html>

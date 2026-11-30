@@ -1,0 +1,26 @@
+{
+  "path": "D:\\GoogleProject\\output\\Saki_Miyanaga_Reference4View_V4_Live2D.psd",
+  "width": 3072,
+  "height": 5504,
+  "art_layers": 54,
+  "groups": 22,
+  "total_records": 98,
+  "file_size_mb": 18.77,
+  "bad_layer_scanlines": 0,
+  "bad_merged_scanlines": 0,
+  "eof_exact": true,
+  "head_source": "D:\\GoogleProject\\assets\\reference\\saki_v4_head_generated.png",
+  "status": "Layered PSD artwork; Cubism rigging/export required",
+  "source_face_fidelity": {
+    "roi": [
+      1200,
+      660,
+      1872,
+      1176
+    ],
+    "mean_rgb_error": 0.0,
+    "pixels_error_over_8": 0.0,
+    "note": "Compared with generated V4 head, not a claim of pixel equality with the original reference"
+  },
+  "elapsed_seconds": 47.36
+}

@@ -1,0 +1,1692 @@
+{
+  "source": "D:\\GoogleProject\\output\\Saki_Miyanaga_Reference4View_V4_Live2D.psd",
+  "validator": "independent psd-tools V4",
+  "canvas": [
+    3072,
+    5504
+  ],
+  "expected_canvas": [
+    3072,
+    5504
+  ],
+  "scale": 4,
+  "groups": 22,
+  "art_layers": 54,
+  "cached_mode": "RGBA",
+  "cached_alpha_extrema": [
+    0,
+    255
+  ],
+  "required_default_states": {
+    "Head_Face_Group": {
+      "expected_visible": true,
+      "actual_visible": true
+    },
+    "Eye_R_Group": {
+      "expected_visible": true,
+      "actual_visible": true
+    },
+    "Eye_L_Group": {
+      "expected_visible": true,
+      "actual_visible": true
+    },
+    "Head_Hair_Back_Group": {
+      "expected_visible": true,
+      "actual_visible": true
+    },
+    "Head_Hair_Side_Group": {
+      "expected_visible": true,
+      "actual_visible": true
+    },
+    "Head_Hair_Front_Group": {
+      "expected_visible": true,
+      "actual_visible": true
+    },
+    "Mouth_Normal": {
+      "expected_visible": true,
+      "actual_visible": true
+    },
+    "Head_Anchor_Reference_Group": {
+      "expected_visible": false,
+      "actual_visible": false
+    }
+  },
+  "art_layer_checks": [
+    {
+      "name": "Hair_Back",
+      "bbox": [
+        895,
+        695,
+        2081,
+        1411
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Thigh_Bare_R",
+      "bbox": [
+        1119,
+        3055,
+        1489,
+        4253
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Sock_R",
+      "bbox": [
+        1132,
+        4108,
+        1428,
+        5169
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Shoe_R",
+      "bbox": [
+        1140,
+        5032,
+        1432,
+        5400
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Thigh_Bare_L",
+      "bbox": [
+        1560,
+        3055,
+        1957,
+        4253
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Sock_L",
+      "bbox": [
+        1632,
+        4108,
+        1924,
+        5165
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Shoe_L",
+      "bbox": [
+        1628,
+        5032,
+        1920,
+        5400
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Skirt_Panel_R",
+      "bbox": [
+        944,
+        2451,
+        1353,
+        3260
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Skirt_Panel_L",
+      "bbox": [
+        1727,
+        2451,
+        2132,
+        3260
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Skirt_Center",
+      "bbox": [
+        1327,
+        2451,
+        1753,
+        3260
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Arm_Upper_R",
+      "bbox": [
+        915,
+        1823,
+        1221,
+        2317
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Arm_Lower_R",
+      "bbox": [
+        767,
+        2220,
+        1100,
+        2881
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Hand_R",
+      "bbox": [
+        604,
+        2788,
+        908,
+        3212
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Arm_Upper_L",
+      "bbox": [
+        1876,
+        1823,
+        2148,
+        2320
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Arm_Lower_L",
+      "bbox": [
+        1960,
+        2220,
+        2306,
+        2881
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Hand_L",
+      "bbox": [
+        2160,
+        2788,
+        2464,
+        3204
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Sleeve_Short_R",
+      "bbox": [
+        932,
+        1335,
+        1253,
+        1957
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Sleeve_Short_L",
+      "bbox": [
+        1823,
+        1335,
+        2132,
+        1952
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Sailor_Blouse_Torso",
+      "bbox": [
+        1084,
+        1331,
+        1979,
+        2568
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Neck_Collarbone_Continuation",
+      "bbox": [
+        1395,
+        1275,
+        1685,
+        1389
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Neck_Skin",
+      "bbox": [
+        1372,
+        1127,
+        1700,
+        1312
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Sailor_Collar",
+      "bbox": [
+        1116,
+        1204,
+        1956,
+        1669
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Scarf_Loop",
+      "bbox": [
+        1216,
+        1452,
+        1856,
+        1689
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Scarf_Tail_R",
+      "bbox": [
+        1364,
+        1687,
+        1553,
+        2408
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Scarf_Tail_L",
+      "bbox": [
+        1523,
+        1687,
+        1720,
+        2408
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Scarf_Knot",
+      "bbox": [
+        1480,
+        1656,
+        1592,
+        1732
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Ear_R",
+      "bbox": [
+        1195,
+        858,
+        1305,
+        1017
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Ear_L",
+      "bbox": [
+        1761,
+        855,
+        1874,
+        1017
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Face_Base",
+      "bbox": [
+        1253,
+        533,
+        1812,
+        1179
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Nose_Point",
+      "bbox": [
+        1531,
+        932,
+        1539,
+        946
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Mouth_Cavity",
+      "bbox": [
+        1503,
+        1020,
+        1572,
+        1073
+      ],
+      "effectively_visible": false,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Mouth_Tongue",
+      "bbox": [
+        1516,
+        1050,
+        1564,
+        1073
+      ],
+      "effectively_visible": false,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Mouth_Teeth",
+      "bbox": [
+        1510,
+        1022,
+        1566,
+        1038
+      ],
+      "effectively_visible": false,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Mouth_Closed",
+      "bbox": [
+        1500,
+        1029,
+        1575,
+        1039
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_R_Sclera",
+      "bbox": [
+        1261,
+        728,
+        1463,
+        895
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_R_Iris_Base",
+      "bbox": [
+        1327,
+        752,
+        1436,
+        890
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_R_Highlight_Main",
+      "bbox": [
+        1325,
+        801,
+        1355,
+        829
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_R_Eyelash_Upper",
+      "bbox": [
+        1258,
+        695,
+        1465,
+        850
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_R_Closed",
+      "bbox": [
+        1268,
+        804,
+        1453,
+        854
+      ],
+      "effectively_visible": false,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_L_Sclera",
+      "bbox": [
+        1610,
+        728,
+        1791,
+        891
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_L_Iris_Base",
+      "bbox": [
+        1635,
+        752,
+        1744,
+        890
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_L_Highlight_Main",
+      "bbox": [
+        1632,
+        800,
+        1663,
+        829
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_L_Eyelash_Upper",
+      "bbox": [
+        1603,
+        696,
+        1807,
+        850
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Eye_L_Closed",
+      "bbox": [
+        1620,
+        804,
+        1805,
+        854
+      ],
+      "effectively_visible": false,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Shy_Blush",
+      "bbox": [
+        1268,
+        864,
+        1799,
+        1040
+      ],
+      "effectively_visible": false,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        64
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Hair_Side_Outer_R",
+      "bbox": [
+        912,
+        261,
+        1302,
+        890
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Hair_Side_Outer_L",
+      "bbox": [
+        1780,
+        282,
+        2041,
+        890
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Hair_Tuft_R",
+      "bbox": [
+        917,
+        506,
+        1235,
+        822
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Hair_Front_R",
+      "bbox": [
+        1297,
+        199,
+        1479,
+        752
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Hair_Front_L",
+      "bbox": [
+        1604,
+        200,
+        1785,
+        777
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Hair_Front_Center",
+      "bbox": [
+        1476,
+        196,
+        1604,
+        848
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Brow_R",
+      "bbox": [
+        1223,
+        622,
+        1453,
+        678
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Brow_L",
+      "bbox": [
+        1601,
+        623,
+        1834,
+        679
+      ],
+      "effectively_visible": true,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    },
+    {
+      "name": "Head_Anchor_Reference",
+      "bbox": [
+        895,
+        196,
+        2081,
+        1442
+      ],
+      "effectively_visible": false,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "nonempty": true
+    }
+  ],
+  "forced_roi_comparison": {
+    "head": {
+      "viewport": [
+        860,
+        160,
+        2220,
+        1240
+      ],
+      "seconds": 7.953,
+      "white": {
+        "rgb_mean_abs": 0.003208,
+        "rgb_max_abs": 1.788235,
+        "pixels_error_over_3": 0.0,
+        "pixels_error_over_8": 0.0
+      },
+      "dark": {
+        "rgb_mean_abs": 0.003207,
+        "rgb_max_abs": 1.298042,
+        "pixels_error_over_3": 0.0,
+        "pixels_error_over_8": 0.0
+      },
+      "alpha_mean_abs": 2.4e-05,
+      "alpha_max_abs": 1.0,
+      "passed": true
+    },
+    "chest": {
+      "viewport": [
+        1060,
+        1200,
+        2000,
+        2560
+      ],
+      "seconds": 5.766,
+      "white": {
+        "rgb_mean_abs": 0.007303,
+        "rgb_max_abs": 1.788235,
+        "pixels_error_over_3": 0.0,
+        "pixels_error_over_8": 0.0
+      },
+      "dark": {
+        "rgb_mean_abs": 0.007301,
+        "rgb_max_abs": 1.298042,
+        "pixels_error_over_3": 0.0,
+        "pixels_error_over_8": 0.0
+      },
+      "alpha_mean_abs": 2.7e-05,
+      "alpha_max_abs": 1.0,
+      "passed": true
+    }
+  },
+  "alpha_island_scan": {
+    "alpha_threshold": 32,
+    "suspect_layer_names": [
+      "Hair_Back",
+      "Eye_R_Sclera"
+    ],
+    "layers": [
+      {
+        "name": "Hair_Back",
+        "bbox": [
+          895,
+          695,
+          2081,
+          1411
+        ],
+        "components": 15,
+        "opaque_pixels": 58207,
+        "largest_component_pixels": 25475,
+        "suspect_islands": [
+          {
+            "area_px": 260,
+            "native_area_px": 16.25,
+            "distance_px": 228.528,
+            "native_distance_px": 57.132,
+            "bbox": [
+              1344,
+              697,
+              1383,
+              724
+            ]
+          },
+          {
+            "area_px": 6,
+            "native_area_px": 0.375,
+            "distance_px": 265.932,
+            "native_distance_px": 66.483,
+            "bbox": [
+              1380,
+              697,
+              1383,
+              700
+            ]
+          },
+          {
+            "area_px": 7,
+            "native_area_px": 0.438,
+            "distance_px": 275.804,
+            "native_distance_px": 68.951,
+            "bbox": [
+              1671,
+              697,
+              1674,
+              700
+            ]
+          },
+          {
+            "area_px": 292,
+            "native_area_px": 18.25,
+            "distance_px": 233.362,
+            "native_distance_px": 58.341,
+            "bbox": [
+              1671,
+              697,
+              1715,
+              724
+            ]
+          },
+          {
+            "area_px": 376,
+            "native_area_px": 23.5,
+            "distance_px": 281.114,
+            "native_distance_px": 70.278,
+            "bbox": [
+              1416,
+              703,
+              1455,
+              728
+            ]
+          },
+          {
+            "area_px": 222,
+            "native_area_px": 13.875,
+            "distance_px": 294.551,
+            "native_distance_px": 73.638,
+            "bbox": [
+              1609,
+              709,
+              1631,
+              729
+            ]
+          },
+          {
+            "area_px": 137,
+            "native_area_px": 8.562,
+            "distance_px": 279.709,
+            "native_distance_px": 69.927,
+            "bbox": [
+              1631,
+              711,
+              1653,
+              721
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Thigh_Bare_R",
+        "bbox": [
+          1119,
+          3055,
+          1489,
+          4253
+        ],
+        "components": 3,
+        "opaque_pixels": 345640,
+        "largest_component_pixels": 345603,
+        "suspect_islands": []
+      },
+      {
+        "name": "Sock_R",
+        "bbox": [
+          1132,
+          4108,
+          1428,
+          5169
+        ],
+        "components": 5,
+        "opaque_pixels": 214306,
+        "largest_component_pixels": 214267,
+        "suspect_islands": []
+      },
+      {
+        "name": "Shoe_R",
+        "bbox": [
+          1140,
+          5032,
+          1432,
+          5400
+        ],
+        "components": 4,
+        "opaque_pixels": 81252,
+        "largest_component_pixels": 81186,
+        "suspect_islands": []
+      },
+      {
+        "name": "Thigh_Bare_L",
+        "bbox": [
+          1560,
+          3055,
+          1957,
+          4253
+        ],
+        "components": 5,
+        "opaque_pixels": 345053,
+        "largest_component_pixels": 345009,
+        "suspect_islands": []
+      },
+      {
+        "name": "Sock_L",
+        "bbox": [
+          1632,
+          4108,
+          1924,
+          5165
+        ],
+        "components": 3,
+        "opaque_pixels": 212456,
+        "largest_component_pixels": 212445,
+        "suspect_islands": []
+      },
+      {
+        "name": "Shoe_L",
+        "bbox": [
+          1628,
+          5032,
+          1920,
+          5400
+        ],
+        "components": 3,
+        "opaque_pixels": 80880,
+        "largest_component_pixels": 80705,
+        "suspect_islands": []
+      },
+      {
+        "name": "Skirt_Panel_R",
+        "bbox": [
+          944,
+          2451,
+          1353,
+          3260
+        ],
+        "components": 2,
+        "opaque_pixels": 251916,
+        "largest_component_pixels": 251865,
+        "suspect_islands": []
+      },
+      {
+        "name": "Skirt_Panel_L",
+        "bbox": [
+          1727,
+          2451,
+          2132,
+          3260
+        ],
+        "components": 1,
+        "opaque_pixels": 242387,
+        "largest_component_pixels": 242387,
+        "suspect_islands": []
+      },
+      {
+        "name": "Skirt_Center",
+        "bbox": [
+          1327,
+          2451,
+          1753,
+          3260
+        ],
+        "components": 1,
+        "opaque_pixels": 320815,
+        "largest_component_pixels": 320815,
+        "suspect_islands": []
+      },
+      {
+        "name": "Arm_Upper_R",
+        "bbox": [
+          915,
+          1823,
+          1221,
+          2317
+        ],
+        "components": 5,
+        "opaque_pixels": 80549,
+        "largest_component_pixels": 80392,
+        "suspect_islands": []
+      },
+      {
+        "name": "Arm_Lower_R",
+        "bbox": [
+          767,
+          2220,
+          1100,
+          2881
+        ],
+        "components": 2,
+        "opaque_pixels": 97934,
+        "largest_component_pixels": 97886,
+        "suspect_islands": []
+      },
+      {
+        "name": "Hand_R",
+        "bbox": [
+          604,
+          2788,
+          908,
+          3212
+        ],
+        "components": 1,
+        "opaque_pixels": 59490,
+        "largest_component_pixels": 59490,
+        "suspect_islands": []
+      },
+      {
+        "name": "Arm_Upper_L",
+        "bbox": [
+          1876,
+          1823,
+          2148,
+          2320
+        ],
+        "components": 1,
+        "opaque_pixels": 79447,
+        "largest_component_pixels": 79447,
+        "suspect_islands": []
+      },
+      {
+        "name": "Arm_Lower_L",
+        "bbox": [
+          1960,
+          2220,
+          2306,
+          2881
+        ],
+        "components": 1,
+        "opaque_pixels": 96866,
+        "largest_component_pixels": 96866,
+        "suspect_islands": []
+      },
+      {
+        "name": "Hand_L",
+        "bbox": [
+          2160,
+          2788,
+          2464,
+          3204
+        ],
+        "components": 1,
+        "opaque_pixels": 57836,
+        "largest_component_pixels": 57836,
+        "suspect_islands": []
+      },
+      {
+        "name": "Sleeve_Short_R",
+        "bbox": [
+          932,
+          1335,
+          1253,
+          1957
+        ],
+        "components": 1,
+        "opaque_pixels": 119129,
+        "largest_component_pixels": 119129,
+        "suspect_islands": []
+      },
+      {
+        "name": "Sleeve_Short_L",
+        "bbox": [
+          1823,
+          1335,
+          2132,
+          1952
+        ],
+        "components": 1,
+        "opaque_pixels": 115513,
+        "largest_component_pixels": 115513,
+        "suspect_islands": []
+      },
+      {
+        "name": "Sailor_Blouse_Torso",
+        "bbox": [
+          1084,
+          1331,
+          1979,
+          2568
+        ],
+        "components": 1,
+        "opaque_pixels": 860208,
+        "largest_component_pixels": 860208,
+        "suspect_islands": []
+      },
+      {
+        "name": "Neck_Collarbone_Continuation",
+        "bbox": [
+          1395,
+          1275,
+          1685,
+          1389
+        ],
+        "components": 1,
+        "opaque_pixels": 24904,
+        "largest_component_pixels": 24904,
+        "suspect_islands": []
+      },
+      {
+        "name": "Neck_Skin",
+        "bbox": [
+          1372,
+          1127,
+          1700,
+          1312
+        ],
+        "components": 1,
+        "opaque_pixels": 36270,
+        "largest_component_pixels": 36270,
+        "suspect_islands": []
+      },
+      {
+        "name": "Sailor_Collar",
+        "bbox": [
+          1116,
+          1204,
+          1956,
+          1669
+        ],
+        "components": 1,
+        "opaque_pixels": 167371,
+        "largest_component_pixels": 167371,
+        "suspect_islands": []
+      },
+      {
+        "name": "Scarf_Loop",
+        "bbox": [
+          1216,
+          1452,
+          1856,
+          1689
+        ],
+        "components": 2,
+        "opaque_pixels": 41954,
+        "largest_component_pixels": 21112,
+        "suspect_islands": []
+      },
+      {
+        "name": "Scarf_Tail_R",
+        "bbox": [
+          1364,
+          1687,
+          1553,
+          2408
+        ],
+        "components": 1,
+        "opaque_pixels": 78916,
+        "largest_component_pixels": 78916,
+        "suspect_islands": []
+      },
+      {
+        "name": "Scarf_Tail_L",
+        "bbox": [
+          1523,
+          1687,
+          1720,
+          2408
+        ],
+        "components": 1,
+        "opaque_pixels": 81186,
+        "largest_component_pixels": 81186,
+        "suspect_islands": []
+      },
+      {
+        "name": "Scarf_Knot",
+        "bbox": [
+          1480,
+          1656,
+          1592,
+          1732
+        ],
+        "components": 1,
+        "opaque_pixels": 7248,
+        "largest_component_pixels": 7248,
+        "suspect_islands": []
+      },
+      {
+        "name": "Ear_R",
+        "bbox": [
+          1195,
+          858,
+          1305,
+          1017
+        ],
+        "components": 1,
+        "opaque_pixels": 8677,
+        "largest_component_pixels": 8677,
+        "suspect_islands": []
+      },
+      {
+        "name": "Ear_L",
+        "bbox": [
+          1761,
+          855,
+          1874,
+          1017
+        ],
+        "components": 1,
+        "opaque_pixels": 9045,
+        "largest_component_pixels": 9045,
+        "suspect_islands": []
+      },
+      {
+        "name": "Face_Base",
+        "bbox": [
+          1253,
+          533,
+          1812,
+          1179
+        ],
+        "components": 4,
+        "opaque_pixels": 218668,
+        "largest_component_pixels": 218659,
+        "suspect_islands": []
+      },
+      {
+        "name": "Nose_Point",
+        "bbox": [
+          1531,
+          932,
+          1539,
+          946
+        ],
+        "components": 1,
+        "opaque_pixels": 87,
+        "largest_component_pixels": 87,
+        "suspect_islands": []
+      },
+      {
+        "name": "Mouth_Closed",
+        "bbox": [
+          1500,
+          1029,
+          1575,
+          1039
+        ],
+        "components": 2,
+        "opaque_pixels": 275,
+        "largest_component_pixels": 140,
+        "suspect_islands": []
+      },
+      {
+        "name": "Eye_R_Sclera",
+        "bbox": [
+          1261,
+          728,
+          1463,
+          895
+        ],
+        "components": 7,
+        "opaque_pixels": 17730,
+        "largest_component_pixels": 17663,
+        "suspect_islands": [
+          {
+            "area_px": 5,
+            "native_area_px": 0.312,
+            "distance_px": 57.28,
+            "native_distance_px": 14.32,
+            "bbox": [
+              1261,
+              892,
+              1263,
+              895
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Eye_R_Iris_Base",
+        "bbox": [
+          1327,
+          752,
+          1436,
+          890
+        ],
+        "components": 1,
+        "opaque_pixels": 12938,
+        "largest_component_pixels": 12938,
+        "suspect_islands": []
+      },
+      {
+        "name": "Eye_R_Highlight_Main",
+        "bbox": [
+          1325,
+          801,
+          1355,
+          829
+        ],
+        "components": 1,
+        "opaque_pixels": 625,
+        "largest_component_pixels": 625,
+        "suspect_islands": []
+      },
+      {
+        "name": "Eye_R_Eyelash_Upper",
+        "bbox": [
+          1258,
+          695,
+          1465,
+          850
+        ],
+        "components": 2,
+        "opaque_pixels": 7508,
+        "largest_component_pixels": 7504,
+        "suspect_islands": []
+      },
+      {
+        "name": "Eye_L_Sclera",
+        "bbox": [
+          1610,
+          728,
+          1791,
+          891
+        ],
+        "components": 6,
+        "opaque_pixels": 17536,
+        "largest_component_pixels": 17470,
+        "suspect_islands": []
+      },
+      {
+        "name": "Eye_L_Iris_Base",
+        "bbox": [
+          1635,
+          752,
+          1744,
+          890
+        ],
+        "components": 2,
+        "opaque_pixels": 12941,
+        "largest_component_pixels": 12940,
+        "suspect_islands": []
+      },
+      {
+        "name": "Eye_L_Highlight_Main",
+        "bbox": [
+          1632,
+          800,
+          1663,
+          829
+        ],
+        "components": 1,
+        "opaque_pixels": 653,
+        "largest_component_pixels": 653,
+        "suspect_islands": []
+      },
+      {
+        "name": "Eye_L_Eyelash_Upper",
+        "bbox": [
+          1603,
+          696,
+          1807,
+          850
+        ],
+        "components": 7,
+        "opaque_pixels": 7583,
+        "largest_component_pixels": 7539,
+        "suspect_islands": []
+      },
+      {
+        "name": "Hair_Side_Outer_R",
+        "bbox": [
+          912,
+          261,
+          1302,
+          890
+        ],
+        "components": 7,
+        "opaque_pixels": 100563,
+        "largest_component_pixels": 100336,
+        "suspect_islands": []
+      },
+      {
+        "name": "Hair_Side_Outer_L",
+        "bbox": [
+          1780,
+          282,
+          2041,
+          890
+        ],
+        "components": 1,
+        "opaque_pixels": 92053,
+        "largest_component_pixels": 92053,
+        "suspect_islands": []
+      },
+      {
+        "name": "Hair_Tuft_R",
+        "bbox": [
+          917,
+          506,
+          1235,
+          822
+        ],
+        "components": 1,
+        "opaque_pixels": 22300,
+        "largest_component_pixels": 22300,
+        "suspect_islands": []
+      },
+      {
+        "name": "Hair_Front_R",
+        "bbox": [
+          1297,
+          199,
+          1479,
+          752
+        ],
+        "components": 8,
+        "opaque_pixels": 77177,
+        "largest_component_pixels": 76686,
+        "suspect_islands": []
+      },
+      {
+        "name": "Hair_Front_L",
+        "bbox": [
+          1604,
+          200,
+          1785,
+          777
+        ],
+        "components": 5,
+        "opaque_pixels": 77282,
+        "largest_component_pixels": 76573,
+        "suspect_islands": []
+      },
+      {
+        "name": "Hair_Front_Center",
+        "bbox": [
+          1476,
+          196,
+          1604,
+          848
+        ],
+        "components": 4,
+        "opaque_pixels": 70164,
+        "largest_component_pixels": 70156,
+        "suspect_islands": []
+      },
+      {
+        "name": "Brow_R",
+        "bbox": [
+          1223,
+          622,
+          1453,
+          678
+        ],
+        "components": 3,
+        "opaque_pixels": 1462,
+        "largest_component_pixels": 1447,
+        "suspect_islands": []
+      },
+      {
+        "name": "Brow_L",
+        "bbox": [
+          1601,
+          623,
+          1834,
+          679
+        ],
+        "components": 1,
+        "opaque_pixels": 1434,
+        "largest_component_pixels": 1434,
+        "suspect_islands": []
+      }
+    ],
+    "note": "Small distant islands are review warnings, not proof of defects."
+  },
+  "errors": [],
+  "passed": true,
+  "seconds": 16.516
+}
