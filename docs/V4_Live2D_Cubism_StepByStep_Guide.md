@@ -1,6 +1,10 @@
 # 宫永咲 V4（官方四视图版）Live2D Cubism 逐步绑定与 VTube Studio 导出实操手册
 
-本手册 100% 对应你提供的 **V4 PSD** 以及已修复防穿帮空洞的建模就绪版 **`output/Saki_Miyanaga_V4_RigReady_Live2D.psd`**（`3072 × 5504`，RGB 8-bit，23 组 / 58 个图层，保留 V4 正面一像素不改，同时补齐了额头、后脑勺、呆毛斜槽、高清抗锯齿口腔与软萌害羞增强层）。
+本手册对应 **V4 PSD** 以及补充遮挡区的 **`output/Saki_Miyanaga_V4_RigReady_Live2D.psd`**（`3072 × 5504`，RGB 8-bit，24 组 / 59 个图层）。RigReady 保留 V4 的主要可见五官与发丝原画，通过像素转移修正拆层边缘，并补齐额头、后脑勺、呆毛斜槽、口腔与害羞增强层。当前网页仅用于运动预演，以下 Cubism 网格与参数制作仍需在编辑器中完成；特写修复与验证范围见 [修复记录](Closeup_Rendering_Fix.md)。
+
+特写修复版增加 `Eye_Ink_Group`，位于前发上方；眼白、虹膜与高光仍在发片后方。`Head_Hair_Front_Group` 内的 `Hair_Fringe_Blink_Backfill` 默认隐藏，用于补齐原睫毛遮住的短发末端。网页以 `1 - eyeOpen` 驱动其透明度；在 Cubism 中需建立对应关键帧，独立左右眨眼时应先拆分左右补绘区。
+
+绑定眨眼时，分别将 `Eye_R_Eyelash_Upper`、`Eye_L_Eyelash_Upper` 的透明度绑定到同侧睁眼参数，完全闭眼时隐藏，并切换为 `Eye_R_Closed`、`Eye_L_Closed`。眼白/虹膜组与独立眼线层都需要关键帧，不能仅切换原眼球组。
 
 > 建议在绑定过程中同步运行 **`python d:\GoogleProject\v4_rig_previewer\launch_previewer.py`** 打开本地交互预览器，点击 **🎯 Cubism 枢轴点** 即可在画面上直观对照全部旋转变形器的精准落点，并随时用鼠标/麦克风验证运动规律与软萌害羞效果！
 

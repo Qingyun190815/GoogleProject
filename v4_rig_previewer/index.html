@@ -149,7 +149,7 @@
 <body>
   <div id="stage-wrap">
     <div id="loading" class="loading-overlay">
-      <div>正在加载宫永咲 V4 真实 57 层高清部件...</div>
+      <div>正在加载宫永咲 V4 高清分层部件...</div>
       <div id="load-progress" style="color:#ff99a8;font-size:12px;">0%</div>
     </div>
     <div class="hud-top">
@@ -162,7 +162,7 @@
     </div>
     <canvas id="live-canvas"></canvas>
     <div class="hud-bottom" id="status-bar">
-      移动鼠标测试九轴与眼球追踪 · 按 <b>F1</b> 一键切换软萌害羞/脸红 · 滚轮缩放画布
+      移动鼠标测试头部姿态与视线 · 按 <b>F1</b> 一键切换害羞/脸红 · 滚轮缩放画布
     </div>
   </div>
 
@@ -185,7 +185,7 @@
       </div>
 
       <div class="section">
-        <h2>头部与身体九轴</h2>
+        <h2>头部与身体姿态</h2>
         <div class="slider-item">
           <div class="slider-head"><span>ParamAngleX (左右转头)</span><span class="val" id="v-angleX">0.0</span></div>
           <input type="range" id="s-angleX" min="-30" max="30" step="0.5" value="0" />
@@ -241,9 +241,11 @@
     </div>
   </aside>
 
+  <script src="warp-renderer.js"></script>
   <script>
     const canvas = document.getElementById("live-canvas");
     const ctx = canvas.getContext("2d");
+    const warpRenderer = SakiWarp.createRenderer();
     const stageWrap = document.getElementById("stage-wrap");
 
     // Offscreen scratch canvases for exact Sclera eye clipping!
@@ -330,6 +332,8 @@
       canvas.height = Math.round(rect.height * dpr);
       canvas.style.width = rect.width + "px";
       canvas.style.height = rect.height + "px";
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
     }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
@@ -338,9 +342,6 @@
       const bust = "?v=" + Date.now();
       const resp = await fetch("assets/manifest.json" + bust);
       manifest = await resp.json();
-      eyeClipL.width = manifest.canvasW; eyeClipL.height = manifest.canvasH;
-      eyeClipR.width = manifest.canvasW; eyeClipR.height = manifest.canvasH;
-
       let loaded = 0;
       const total = manifest.layers.length;
       await Promise.all(manifest.layers.map(item => new Promise(resolve => {
@@ -382,107 +383,29 @@
       ctx.restore();
     }
 
-    /**
-     * Live2D-style Multi-Strip Flexible Warp Deformer (Vertical root-locked bending):
-     * Locks crown/root region (t <= rigidTop) rigidly at (rootDx, rootDy) so crown hair
-     * pieces NEVER crack, gap, or step apart, while smoothly curving mid-strands and tips
-     * with 2-pendulum S-wave physics!
-     */
+    // Connected textured meshes interpolate bend between shared vertices.
     function drawFlexibleStrip(id, o = {}) {
       const l = layerMap[id];
       if (!l || !l.img) return;
-      const strips = o.strips || 24;
       const rigidTop = o.rigidTop !== undefined ? o.rigidTop : 0.28;
-      const rootDx = o.rootDx || 0;
-      const rootDy = o.rootDy || 0;
-      const sway1 = o.sway1 || 0;
-      const sway2 = o.sway2 || 0;
-      const tipDx = o.tipDx || 0;
-      const tipDy = o.tipDy || 0;
-      const headSqueezeX = o.headSqueezeX || 1;
-      const squeezeCenterX = o.squeezeCenterX !== undefined ? o.squeezeCenterX : 768;
-
-      const srcW = l.img.naturalWidth || l.w;
-      const srcH = l.img.naturalHeight || l.h;
-      const sh = srcH / strips;
-      const dh = l.h / strips;
-
+      const field = o.field || SakiWarp.verticalField({
+        ...o, rootY: l.y + l.h * rigidTop, endY: l.y + l.h,
+      });
       ctx.save();
       if (o.alpha !== undefined) ctx.globalAlpha *= o.alpha;
-      for (let i = 0; i < strips; i++) {
-        const t = (i + 0.5) / strips;
-        let bx = 0, by = 0;
-        if (t > rigidTop) {
-          const u = (t - rigidTop) / (1 - rigidTop);
-          const u1 = Math.pow(u, 1.65);
-          const u2 = Math.pow(u, 2.55);
-          bx = u1 * sway1 + (u2 - 0.35 * u1) * sway2 + Math.pow(u, 1.35) * tipDx;
-          by = -Math.abs(bx) * 0.12 + u1 * tipDy;
-        }
-        const sy = i * sh;
-        const dy = l.y + i * dh;
-        const overlap = i < strips - 1 ? 1.35 : 0;
-        // Apply unified cranial horizontal perspective around head center
-        const dxCenter = (l.x - squeezeCenterX) * headSqueezeX + squeezeCenterX;
-        const drawW = l.w * headSqueezeX;
-        ctx.drawImage(
-          l.img,
-          0, sy, srcW, Math.min(srcH - sy, sh + (i < strips - 1 ? 1.2 : 0)),
-          dxCenter + rootDx + bx, dy + rootDy + by, drawW, dh + overlap
-        );
-      }
+      warpRenderer.draw(ctx, l, field);
       ctx.restore();
     }
 
-    /**
-     * Root-locked horizontal flexible bend for Saki's signature viewer-left pointing tuft (`Hair_Tuft_R`):
-     * Right side of image (x -> 1) is the scalp root locked seamlessly inside `Hair_Side_Outer_R`;
-     * Left side (x -> 0) is the free pointed tip that bounces elastically up/down with S-wave inertia!
-     */
     function drawFlexibleTuft(id, o = {}) {
       const l = layerMap[id];
       if (!l || !l.img) return;
-      const strips = 22;
-      const rootDx = o.rootDx || 0;
-      const rootDy = o.rootDy || 0;
-      const bounce1 = o.bounce1 || 0;
-      const bounce2 = o.bounce2 || 0;
-      const stretchX = o.stretchX !== undefined ? o.stretchX : 1;
-      const headSqueezeX = o.headSqueezeX || 1;
-      const squeezeCenterX = o.squeezeCenterX !== undefined ? o.squeezeCenterX : 768;
-
-      const srcW = l.img.naturalWidth || l.w;
-      const srcH = l.img.naturalHeight || l.h;
-      const sw = srcW / strips;
-      const dw = (l.w * headSqueezeX * stretchX) / strips;
-      // Anchor tuft's RIGHT edge (scalp root!) identically to Hair_Side_Outer_R!
-      const rootEdgeX = (l.x + l.w - squeezeCenterX) * headSqueezeX + squeezeCenterX + rootDx;
-
-      ctx.save();
-      for (let i = 0; i < strips; i++) {
-        // u=0 at right root edge (i = strips-1), u=1 at free left pointed tip (i = 0)
-        const u = 1 - (i + 0.5) / strips;
-        let by = 0, bx = 0;
-        if (u > 0.16) {
-          const s = (u - 0.16) / 0.84;
-          const s1 = Math.pow(s, 1.7);
-          const s2 = Math.pow(s, 2.5);
-          by = s1 * bounce1 + (s2 - 0.3 * s1) * bounce2;
-          bx = -Math.abs(by) * 0.14;
-        }
-        const sx = i * sw;
-        const dx = rootEdgeX - (strips - i) * dw;
-        const overlap = i < strips - 1 ? 1.3 : 0;
-        ctx.drawImage(
-          l.img,
-          sx, 0, Math.min(srcW - sx, sw + (i < strips - 1 ? 1.2 : 0)), srcH,
-          dx + bx, l.y + rootDy + by, dw + overlap, l.h
-        );
-      }
-      ctx.restore();
+      const base = o.field || SakiWarp.verticalField({ ...o, rootY: l.y, endY: l.y + l.h });
+      const field = SakiWarp.tuftField({ ...o, base, rootX: l.x + l.w, tipX: l.x });
+      warpRenderer.draw(ctx, l, field);
     }
 
-    function drawClippedEye(side, eyeOpenEff, ax, ay, shyVal) {
+    function drawClippedEye(side, eyeOpenEff, shyVal, phase = "ball") {
       const sclera = layerMap[`Eye_${side}_Sclera`];
       const iris = layerMap[`Eye_${side}_Iris_Base`];
       const hl = layerMap[`Eye_${side}_Highlight_Main`];
@@ -493,23 +416,28 @@
 
       const cx = sclera.x + sclera.w * 0.5;
       const cy = sclera.y + sclera.h * 0.52;
-      // Perspective width squash for 9-axis head turn!
-      const perspX = side === "L" ? (1 - ax * 0.0035) : (1 + ax * 0.0035);
-      const shiftX = ax * 1.15;
-      const shiftY = -ay * 0.85;
-
-      // Crossfade open eye -> V4 native `Eye_Closed` seamlessly below 0.22 open!
-      const openAlpha = Math.max(0, Math.min(1, (eyeOpenEff - 0.14) / 0.18));
+      // Switch to the native closed line only near full closure. A long
+      // crossfade draws two separated eye contours during a half blink.
+      const openAlpha = Math.max(0, Math.min(1, (eyeOpenEff - 0.06) / 0.12));
       const closeAlpha = 1 - openAlpha;
 
-      if (openAlpha > 0.01) {
+      if (openAlpha > 0.01 && phase === "ball") {
         const scratch = side === "L" ? eyeClipL : eyeClipR;
-        const sctx = scratch.getContext("2d");
         const pad = 40;
         const bx = Math.max(0, Math.floor(sclera.x - pad));
         const by = Math.max(0, Math.floor(sclera.y - pad));
         const bw = Math.ceil(sclera.w + pad * 2);
         const bh = Math.ceil(sclera.h + pad * 2);
+        // Keep the clipped eye at the PNG's native density too. A logical-
+        // resolution scratch canvas would discard half the iris detail before
+        // the final close-up, even when the source texture is full resolution.
+        const density = manifest.texturePixelRatio || 1;
+        if (scratch.width !== Math.ceil(bw * density)) scratch.width = Math.ceil(bw * density);
+        if (scratch.height !== Math.ceil(bh * density)) scratch.height = Math.ceil(bh * density);
+        const sctx = scratch.getContext("2d");
+        sctx.setTransform(density, 0, 0, density, -bx * density, -by * density);
+        sctx.imageSmoothingEnabled = true;
+        sctx.imageSmoothingQuality = "high";
         sctx.clearRect(bx, by, bw, bh);
 
         // 1. Draw Sclera as alpha clip mask
@@ -536,28 +464,29 @@
         }
         sctx.restore();
 
-        // Draw clipped eyeball with vertical blink squash & 9-axis perspective
+        // Blink within the same head surface as the adjoining fringe.
         ctx.save();
         ctx.globalAlpha *= openAlpha;
-        ctx.translate(cx + shiftX, cy + shiftY);
-        ctx.scale(perspX, Math.max(0.18, eyeOpenEff));
-        ctx.drawImage(scratch, bx, by, bw, bh, bx - cx, by - cy, bw, bh);
+        ctx.translate(cx, cy);
+        ctx.scale(1, Math.max(0.06, eyeOpenEff));
+        ctx.drawImage(scratch, 0, 0, scratch.width, scratch.height, bx - cx, by - cy, bw, bh);
         ctx.restore();
+      }
 
+      if (openAlpha > 0.01 && phase === "ink") {
         // Draw upper eyelash bowing gently downward with blink
         drawLayer(`Eye_${side}_Eyelash_Upper`, {
           px: cx, py: cy,
-          dx: shiftX, dy: shiftY + (1 - eyeOpenEff) * 14,
-          sx: perspX, sy: 0.45 + 0.55 * eyeOpenEff,
+          dy: (1 - eyeOpenEff) * 14,
+          sy: 0.45 + 0.55 * eyeOpenEff,
           alpha: openAlpha,
         });
       }
 
-      if (closeAlpha > 0.01 && closed) {
+      if (closeAlpha > 0.01 && closed && phase === "ink") {
         drawLayer(`Eye_${side}_Closed`, {
           px: cx, py: cy + 8,
-          dx: shiftX, dy: shiftY + 2,
-          sx: perspX, sy: 1,
+          dy: 2,
           alpha: closeAlpha,
         });
       }
@@ -702,26 +631,36 @@
       ctx.rotate(bodyRad * 0.65);
       ctx.translate(-PIVOTS.Waist_Body.x, -PIVOTS.Waist_Body.y);
 
-      // Unified cranial root shift shared by ALL crown hair panels so ZERO gaps/steps can EVER occur!
+      // All cuts of the original hairstyle share one deformation in world
+      // coordinates. Their individual cropped bounds cannot change its bend.
       const crownRootDx = ax * 0.45;
       const crownRootDy = -ay * 0.30;
       const headSqX = 1 - Math.abs(ax) * 0.0018;
+      const hairNames = ["frontR", "frontL", "frontC", "sideR", "sideL"];
+      const sharedSway1 = hairNames.reduce((n, key) => n + springs[key].p1, 0) / hairNames.length;
+      const sharedSway2 = hairNames.reduce((n, key) => n + springs[key].p2, 0) / hairNames.length;
+      const cranialWarp = SakiWarp.verticalField({
+        // The eye/eyebrow artwork shares antialiased pixels with the original
+        // fringe. Keep this entire adjoining area on one head surface; only
+        // the genuinely free lower ends bend independently of the face.
+        rootY: 460, endY: 640,
+        sway1: sharedSway1 * 0.68, sway2: sharedSway2 * 0.9,
+        tipDx: ax * 0.35, tipDy: -ay * 0.25,
+      });
+      function applyHeadPose() {
+        ctx.translate(PIVOTS.Head_Pivot.x + ax * 0.45,
+          PIVOTS.Head_Pivot.y + breathY * 0.55 - ay * 0.35);
+        ctx.rotate(headRad);
+        ctx.translate(-PIVOTS.Head_Pivot.x, -PIVOTS.Head_Pivot.y);
+        ctx.translate(768 + crownRootDx, crownRootDy);
+        ctx.scale(headSqX, 1);
+        ctx.translate(-768, 0);
+      }
 
       // Hair_Back sits behind torso/collar, anchored identically to Head_Pivot with smooth flexible nape tips!
       ctx.save();
-      ctx.translate(PIVOTS.Head_Pivot.x + ax * 0.45, PIVOTS.Head_Pivot.y + breathY * 0.55 - ay * 0.35);
-      ctx.rotate(headRad);
-      ctx.translate(-PIVOTS.Head_Pivot.x, -PIVOTS.Head_Pivot.y);
-      drawFlexibleStrip("Hair_Back", {
-        rigidTop: 0.42,
-        rootDx: crownRootDx * 0.85,
-        rootDy: crownRootDy * 0.85,
-        tipDx: -ax * 0.55,
-        tipDy: ay * 0.25,
-        sway1: springs.back.p1 * 0.55,
-        sway2: springs.back.p2 * 0.65,
-        headSqueezeX: headSqX,
-      });
+      applyHeadPose();
+      drawFlexibleStrip("Hair_Back", { field: cranialWarp });
       ctx.restore();
 
       // 3-Piece Navy Double-Striped Skirt with root-locked flexible panel bending!
@@ -764,34 +703,57 @@
       // Summer Short-Sleeve Blouse, Neck & Crimson Neckerchief
       drawLayer("Sleeve_Short_R", { px: PIVOTS.Shoulder_R.x, py: PIVOTS.Shoulder_R.y, rot: armBreathRot * 0.65 });
       drawLayer("Sleeve_Short_L", { px: PIVOTS.Shoulder_L.x, py: PIVOTS.Shoulder_L.y, rot: -armBreathRot * 0.65 });
-      drawLayer("Sailor_Blouse_Torso", { px: 768, py: 960, sx: 1 + params.breath * 0.008, sy: 1 + params.breath * 0.006 });
-      drawLayer("Neck_Collarbone_Continuation");
-      drawLayer("Neck_Skin", { px: PIVOTS.Neck_Base.x, py: PIVOTS.Neck_Base.y, rot: headRad * 0.25 });
-      drawLayer("Sailor_Collar", { dy: breathY * 0.35 });
-      drawLayer("Scarf_Loop", { dy: breathY * 0.35 });
-      drawFlexibleStrip("Scarf_Tail_R", { rigidTop: 0.12, rootDy: breathY * 0.35, sway1: springs.scarfR.p1 * 0.95, sway2: springs.scarfR.p2 * 1.25 });
-      drawFlexibleStrip("Scarf_Tail_L", { rigidTop: 0.12, rootDy: breathY * 0.35, sway1: springs.scarfL.p1 * 0.95, sway2: springs.scarfL.p2 * 1.25 });
-      drawLayer("Scarf_Knot", { dy: breathY * 0.38 });
-
-      // ---- HEAD MASTER TRANSFORM (9-Axis Parallax + Physics + Shy Pack) ----
+      // Skin between head and collar has two anchors: move the upper edge with
+      // the jaw, and keep the lower edge with the blouse. One rigid rotation
+      // either repeats the jaw line or opens a gap at the collar.
+      const cosHead = Math.cos(headRad), sinHead = Math.sin(headRad);
+      const neckWarp = {
+        identity: false,
+        map(x, y) {
+          const hx = 768 + (x - 768) * headSqX + crownRootDx - PIVOTS.Head_Pivot.x;
+          const hy = y + crownRootDy - PIVOTS.Head_Pivot.y;
+          const headX = PIVOTS.Head_Pivot.x + ax * 0.45 + hx * cosHead - hy * sinHead;
+          const headY = PIVOTS.Head_Pivot.y + breathY * 0.55 - ay * 0.35 + hx * sinHead + hy * cosHead;
+          const bodyX = 768 + (x - 768) * (1 + params.breath * 0.008);
+          const bodyY = 960 + (y - 960) * (1 + params.breath * 0.006);
+          // Begin the hand-off behind the opaque lower face. A 42px band at
+          // the collar reverses triangle orientation at allowed 30deg tilts;
+          // this 102px band retains the head anchor and distributes the bend.
+          const t = Math.max(0, Math.min(1, (y - 550) / 102));
+          const blend = t * t * (3 - 2 * t);
+          return { x: headX * (1 - blend) + bodyX * blend,
+            y: headY * (1 - blend) + bodyY * blend };
+        },
+      };
+      drawFlexibleStrip("Neck_Skin", { field: neckWarp });
       ctx.save();
-      ctx.translate(PIVOTS.Head_Pivot.x + ax * 0.45, PIVOTS.Head_Pivot.y + breathY * 0.55 - ay * 0.35);
-      ctx.rotate(headRad);
-      ctx.translate(-PIVOTS.Head_Pivot.x, -PIVOTS.Head_Pivot.y);
+      ctx.translate(768, 960);
+      ctx.scale(1 + params.breath * 0.008, 1 + params.breath * 0.006);
+      ctx.translate(-768, -960);
+      drawLayer("Sailor_Blouse_Torso");
+      drawLayer("Neck_Collarbone_Continuation");
+      drawLayer("Sailor_Collar");
+      drawLayer("Scarf_Loop");
+      drawFlexibleStrip("Scarf_Tail_R", { rigidTop: 0.12, sway1: springs.scarfR.p1 * 0.95, sway2: springs.scarfR.p2 * 1.25 });
+      drawFlexibleStrip("Scarf_Tail_L", { rigidTop: 0.12, sway1: springs.scarfL.p1 * 0.95, sway2: springs.scarfL.p2 * 1.25 });
+      drawLayer("Scarf_Knot");
+      ctx.restore();
 
-      // Ears (opposite parallax depth during head turn!)
-      drawLayer("Ear_R", { dx: -ax * 0.35, dy: ay * 0.25, sx: 1 + ax * 0.004 });
-      drawLayer("Ear_L", { dx: -ax * 0.35, dy: ay * 0.25, sx: 1 - ax * 0.004 });
+      // ---- HEAD MASTER TRANSFORM (Shared Head Surface + Physics + Shy Pack) ----
+      ctx.save();
+      applyHeadPose();
+
+      drawLayer("Ear_R");
+      drawLayer("Ear_L");
 
       // Face_Base (clean filled forehead!)
-      drawLayer("Face_Base", { px: 768, py: 440, dx: ax * 0.45, dy: -ay * 0.35, sx: 1 - Math.abs(ax) * 0.0012 });
+      drawLayer("Face_Base");
 
-      // Nose (15% extra parallax for true 3D nose bridge height!)
-      drawLayer("Nose_Point", { dx: ax * 1.45, dy: -ay * 1.05 });
+      drawLayer("Nose_Point");
 
       // Mouth (seamless switch between V4 Mouth_Closed & HD Mouth_Open_Alternative!)
       const mOpen = params.mouthOpen;
-      const mx = ax * 1.18, my = -ay * 0.82;
+      const mx = 0, my = 0;
       if (mOpen < 0.14) {
         drawLayer("Mouth_Closed", { dx: mx, dy: my, sy: 1 + mOpen * 0.4 });
       } else {
@@ -803,82 +765,45 @@
       }
 
       // Clipped Left & Right Eyes (exact V4 Sclera mask + Iris gaze + Eye_Closed switch!)
-      drawClippedEye("R", eyeOpenEff, ax, ay, params.shy);
-      drawClippedEye("L", eyeOpenEff, ax, ay, params.shy);
+      drawClippedEye("R", eyeOpenEff, params.shy);
+      drawClippedEye("L", eyeOpenEff, params.shy);
 
       // Soft Cute Shy / Blush Face Pack (naturally sits UNDER bangs & side hair!)
       if (params.shy > 0.005) {
-        drawLayer("Shy_Blush",       { dx: ax * 1.05, dy: -ay * 0.72, alpha: params.shy * 0.95 });
-        drawLayer("Shy_Blush_Lines", { dx: ax * 1.12, dy: -ay * 0.76, alpha: params.shy * 0.92 });
+        drawLayer("Shy_Blush",       { alpha: params.shy * 0.95 });
+        drawLayer("Shy_Blush_Lines", { alpha: params.shy * 0.92 });
       }
 
-      // Full-length Welded Side Hair + Root-Locked Signature Pointed Tuft (ZERO crown cracks, ZERO cut-off tips!)
-      drawFlexibleStrip("Hair_Side_Outer_R", {
-        rigidTop: 0.32,
-        rootDx: crownRootDx,
-        rootDy: crownRootDy,
-        tipDx: ax * 0.12,
-        tipDy: -ay * 0.18,
-        sway1: springs.sideR.p1 * 0.72,
-        sway2: springs.sideR.p2 * 0.95,
-        headSqueezeX: headSqX,
+      // The source upper lid hid these small fringe ends. Reveal their
+      // completed contour as the lid closes, preserving the native open pose.
+      drawLayer("Hair_Fringe_Blink_Backfill", {
+        alpha: 1 - Math.max(0, Math.min(1, eyeOpenEff)),
       });
-      drawFlexibleStrip("Hair_Side_Outer_L", {
-        rigidTop: 0.32,
-        rootDx: crownRootDx,
-        rootDy: crownRootDy,
-        tipDx: ax * 0.12,
-        tipDy: -ay * 0.18,
-        sway1: springs.sideL.p1 * 0.72,
-        sway2: springs.sideL.p2 * 0.95,
-        headSqueezeX: headSqX,
-      });
+
+      drawFlexibleStrip("Hair_Side_Outer_R", { field: cranialWarp });
+      drawFlexibleStrip("Hair_Side_Outer_L", { field: cranialWarp });
       // Signature Viewer-Left Pointed Tuft: scalp root stays welded inside Side_Outer_R while tip bounces elastically!
       const tuftStretch = Math.max(0.84, Math.min(1.12, 1 + ax * 0.0045));
       drawFlexibleTuft("Hair_Tuft_R", {
-        rootDx: crownRootDx,
-        rootDy: crownRootDy,
+        field: cranialWarp,
         stretchX: tuftStretch,
         bounce1: springs.tuft.p1 * 0.85,
         bounce2: springs.tuft.p2 * 1.15,
-        headSqueezeX: headSqX,
+        headSqueezeX: 1,
       });
 
-      // Front Bangs (3 strands: Crown root 100% unified with Side Hair; tips curve smoothly with face parallax + S-wave!)
-      drawFlexibleStrip("Hair_Front_R", {
-        rigidTop: 0.34,
-        rootDx: crownRootDx,
-        rootDy: crownRootDy,
-        tipDx: ax * 0.58,
-        tipDy: -ay * 0.42,
-        sway1: springs.frontR.p1 * 0.65,
-        sway2: springs.frontR.p2 * 0.85,
-        headSqueezeX: headSqX,
-      });
-      drawFlexibleStrip("Hair_Front_L", {
-        rigidTop: 0.34,
-        rootDx: crownRootDx,
-        rootDy: crownRootDy,
-        tipDx: ax * 0.58,
-        tipDy: -ay * 0.42,
-        sway1: springs.frontL.p1 * 0.65,
-        sway2: springs.frontL.p2 * 0.85,
-        headSqueezeX: headSqX,
-      });
-      drawFlexibleStrip("Hair_Front_Center", {
-        rigidTop: 0.32,
-        rootDx: crownRootDx,
-        rootDy: crownRootDy,
-        tipDx: ax * 0.68,
-        tipDy: -ay * 0.48,
-        sway1: springs.frontC.p1 * 0.72,
-        sway2: springs.frontC.p2 * 0.95,
-        headSqueezeX: headSqX,
-      });
+      drawFlexibleStrip("Hair_Front_R", { field: cranialWarp });
+      drawFlexibleStrip("Hair_Front_L", { field: cranialWarp });
+      drawFlexibleStrip("Hair_Front_Center", { field: cranialWarp });
 
-      // Canonical See-Through-Bangs Eyebrows (tilt gently into cute shy '八字眉' when ShyMode > 0!)
-      drawLayer("Brow_R", { dx: ax * 1.18, dy: -ay * 0.82 + params.shy * 6, rot: -params.shy * 0.14 });
-      drawLayer("Brow_L", { dx: ax * 1.18, dy: -ay * 0.82 + params.shy * 6, rot:  params.shy * 0.14 });
+      // Native lid ink crosses the fringe. Draw it over the stationary hair;
+      // the clipped eyeballs remain behind it and the fringe above.
+      drawClippedEye("R", eyeOpenEff, params.shy, "ink");
+      drawClippedEye("L", eyeOpenEff, params.shy, "ink");
+
+      // Keep the original brows and their intersecting fringe pixels aligned.
+      drawLayer("Brow_R");
+      drawLayer("Brow_L");
 
       // Cute Floating Shy Steam Puffs above temples!
       if (params.shy > 0.01) {

@@ -6,6 +6,7 @@ venv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.playwright-cli/
 .vscode/
 .idea/
 node_modules/
@@ -40,3 +41,4 @@ Desktop.ini
 !/output/previews/v4_preview_exploded_parts_sheet.png
 !/output/previews/v4_preview_dark_background.png
 !/output/previews/v4_rigready_before_after.png
+!/output/previews/v4_closeup_fix_comparison.png

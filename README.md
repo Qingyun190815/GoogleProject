@@ -1,6 +1,6 @@
 # 参考四视图的 Live2D 分层素材生成器
 
-当前版本为 V4：按最初四视图重新制作透明头部原画，在原始分辨率拆分脸、眼睛与头发，再与现有身体、水手服分层合成透明 RGB 8-bit PSD。另提供 RigReady 遮挡区补绘版和本地 Canvas2D 交互预览器。
+当前版本为 V4：按最初四视图重新制作透明头部原画，在原始分辨率拆分脸、眼睛与头发，再与现有身体、水手服分层合成透明 RGB 8-bit PSD。另提供 RigReady 遮挡区补绘版和本地 Canvas2D / WebGL 交互预览器。
 
 **当前阶段：绑定素材与运动预演。** 尚未完成 Cubism 网格、变形器、参数绑定与物理制作，也未导出 `.cmo3`、`.moc3`、`.model3.json` 或 `.physics3.json`。网页预览器使用 PNG 图层模拟运动，没有使用 Cubism SDK。完整进度及验证范围见 [当前进度](docs/PROGRESS.md)。
 
@@ -18,13 +18,13 @@ python scripts/upgrade_v4_rigready.py
 | 交付 | 文件 |
 | --- | --- |
 | V4 基础 PSD，3072 × 5504，22 组、54 图层 | [下载 PSD](output/Saki_Miyanaga_Reference4View_V4_Live2D.psd) |
-| RigReady PSD，23 组、58 图层 | [下载补绘版 PSD](output/Saki_Miyanaga_V4_RigReady_Live2D.psd) |
+| RigReady PSD，24 组、59 图层 | [下载补绘版 PSD](output/Saki_Miyanaga_V4_RigReady_Live2D.psd) |
 | 完整透明合成 PNG | [查看 PNG](output/Saki_Miyanaga_Reference4View_V4_Live2D.png) |
 | 参数名称与害羞表情参数预设 | [查看 JSON 预设](output/cubism_presets/) |
 
-基础 V4 已通过完整 RLE 校验及独立 psd-tools 读取、透明通道和头/胸区域重合成检查。RigReady 已独立核对结构与 RGBA 缓存；尚未完成编辑器实机绑定验收。
+基础 V4 和当前 RigReady 均已通过完整 RLE 校验及独立 psd-tools 读取、透明通道和头/胸区域重合成检查；尚未完成编辑器实机绑定验收。
 
-预览与拆件位于 `output/previews/v4_*.png` 和 `output/Saki_Miyanaga_V4_Parts/`；逐层位置与默认显隐记录在 PSD 同名 `.parts.json`。
+预览与基础拆件位于 `output/previews/v4_*.png` 和 `output/Saki_Miyanaga_V4_Parts/`。基础 V4 的位置与默认显隐记录在同名 `.parts.json`，RigReady 的导出几何与显隐记录在预览器 `assets/manifest.json`。
 
 原画已经保存，重建 PSD 不会再次请求图像生成服务。V4 与 RigReady 构建入口按项目目录定位文件；更换头部原画时，必须重新校准 `head_separator_v4.py` 中的部件分区与关键点；更换身体时，必须调整 `part_separator_v3.py`。
 
@@ -34,7 +34,22 @@ python scripts/upgrade_v4_rigready.py
 python v4_rig_previewer/launch_previewer.py
 ```
 
-默认打开 `http://127.0.0.1:8765/index.html`。预览器包含 57 张 PNG 及 manifest，实现鼠标跟随、眨眼、音量口型、弹簧运动与枢轴点演示。麦克风口型需在浏览器中允许麦克风访问；其它功能可独立使用。本次 GitHub 整理核对了全部资源引用，没有重新进行浏览器或麦克风实测。
+默认打开 `http://127.0.0.1:8765/index.html`。预览器包含 58 张原分辨率 PNG 及 manifest，实现鼠标跟随、眨眼、音量口型、弹簧运动与枢轴点演示。连续网格替代逐条平移的图像切片，邻接发片共享变形，五官与刘海交界保持一致；WebGL 不可用时保留完整图层作刚性回退。
+
+已通过 Chromium 高倍特写、闭眼张嘴、双向极限歪头及透明覆盖回归。麦克风口型需在浏览器中允许麦克风访问，本轮没有实测麦克风。修复范围和复现方式见 [特写修复记录](docs/Closeup_Rendering_Fix.md)。
+
+![相同姿态下的特写修复前后](output/previews/v4_closeup_fix_comparison.png)
+
+运行独立素材检查及浏览器回归：
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m playwright install chromium
+python scripts/verify_rigready_assets.py
+python scripts/verify_previewer_rendering.py
+```
+
+报告与固定姿态截图分别生成到 `output/qa/` 和 `output/playwright/`，不需要开启麦克风或连接外部服务。
 
 旧版生成脚本和参考素材保留在仓库；旧版 PSD、临时 QA 与缓存仅保留本地。当前 V4、RigReady 交付和预览器运行资源已纳入版本管理。
 
