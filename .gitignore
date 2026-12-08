@@ -23,6 +23,7 @@ Desktop.ini
 
 # Current deliverables; historical binaries and QA stay local.
 /output/*
+!/output/saki_roster/
 !/output/Saki_Miyanaga_Reference4View_V4_Live2D.psd
 !/output/Saki_Miyanaga_Reference4View_V4_Live2D.png
 !/output/Saki_Miyanaga_Reference4View_V4_Live2D.parts.json

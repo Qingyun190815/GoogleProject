@@ -1,0 +1,57 @@
+﻿批次,学校键,学校日文,学校中文,姓名日文,姓名中文,正式团体选手,位置（日文）,处理,模型状态快照,本地模型标识,主要动画,官网证据,备注,VTube Studio 载入确认
+1,kiyosumi,清澄高校,清澄高中,片岡優希,片冈优希,是,先鋒,制作,已安装,Yuuki_Kataoka,咲-Saki-,https://www.saki-anime.com/1st/character.html | https://www.saki-anime.com/character/ | https://www.saki-anime.com/achiga/character/kiyosumi.php,,已确认（此前）
+1,kiyosumi,清澄高校,清澄高中,染谷まこ,染谷真子,是,次鋒,制作,已安装,Mako_Someya,咲-Saki-,https://www.saki-anime.com/1st/character.html | https://www.saki-anime.com/character/ | https://www.saki-anime.com/achiga/character/kiyosumi.php,,已确认（此前）
+1,kiyosumi,清澄高校,清澄高中,竹井久,竹井久,是,中堅,制作,已安装,Hisa_Takei,咲-Saki-,https://www.saki-anime.com/1st/character.html | https://www.saki-anime.com/character/ | https://www.saki-anime.com/achiga/character/kiyosumi.php,,已确认（此前）
+1,kiyosumi,清澄高校,清澄高中,原村和,原村和,是,副将,制作,已安装,Nodoka_Haramura,咲-Saki-,https://www.saki-anime.com/1st/character.html | https://www.saki-anime.com/character/ | https://www.saki-anime.com/achiga/character/kiyosumi.php,,已确认（此前）
+1,kiyosumi,清澄高校,清澄高中,宮永咲,宫永咲,是,大将,排除,排除，保留旧版,Saki_Miyanaga_V5_FullBody,咲-Saki-,https://www.saki-anime.com/1st/character.html | https://www.saki-anime.com/character/ | https://www.saki-anime.com/achiga/character/kiyosumi.php,用户明确排除，历史 V5 已存在,
+1,kiyosumi,清澄高校,清澄高中,須賀京太郎,须贺京太郎,否,,排除,排除,,咲-Saki-,https://www.saki-anime.com/1st/character.html | https://www.saki-anime.com/character/,官网列为部员，团体赛五个席位另有五人，用户也明确排除,
+2,ryuumonbuchi,龍門渕高校,龙门渕高中,龍門渕透華,龙门渕透华,是,副将,制作,已安装,Touka_Ryuumonbuchi,咲-Saki-,https://www.saki-anime.com/1st/character_ryumonbuchi.html | https://www.saki-anime.com/achiga/character/ryumonbuchi.php | https://www.saki-anime.com/1st/goods.html,,已确认（本轮）
+2,ryuumonbuchi,龍門渕高校,龙门渕高中,国広一,国广一,是,,制作,已安装,Hajime_Kunihiro,咲-Saki-,https://www.saki-anime.com/1st/character_ryumonbuchi.html | https://www.saki-anime.com/achiga/character/ryumonbuchi.php,,已确认（本轮）
+2,ryuumonbuchi,龍門渕高校,龙门渕高中,沢村智紀,泽村智纪,是,,制作,已安装,Tomoki_Sawamura,咲-Saki-,https://www.saki-anime.com/1st/character_ryumonbuchi.html | https://www.saki-anime.com/achiga/character/ryumonbuchi.php,,已确认（本轮）
+2,ryuumonbuchi,龍門渕高校,龙门渕高中,井上純,井上纯,是,,制作,已安装,Jun_Inoue,咲-Saki-,https://www.saki-anime.com/1st/character_ryumonbuchi.html | https://www.saki-anime.com/achiga/character/ryumonbuchi.php,,已确认（本轮）
+2,ryuumonbuchi,龍門渕高校,龙门渕高中,天江衣,天江衣,是,大将,制作,已安装,Koromo_Amae,咲-Saki-,https://www.saki-anime.com/1st/character_ryumonbuchi.html | https://www.saki-anime.com/achiga/character/ryumonbuchi.php | https://www.saki-anime.com/1st/story_15.html,,已确认（本轮）
+3,kazekoshi,風越女子高校,风越女子高中,福路美穂子,福路美穗子,是,先鋒,制作,已安装,Mihoko_Fukuji,咲-Saki-,https://www.saki-anime.com/1st/character_kazekoshi.html | https://www.saki-anime.com/1st/story_09.html,,已确认（本轮）
+3,kazekoshi,風越女子高校,风越女子高中,池田華菜,池田华菜,是,大将,制作,已安装,Kana_Ikeda,咲-Saki-,https://www.saki-anime.com/1st/character_kazekoshi.html | https://www.saki-anime.com/1st/story_15.html,,已确认（本轮）
+3,kazekoshi,風越女子高校,风越女子高中,吉留未春,吉留未春,是,,制作,已安装,Miharu_Yoshitome,咲-Saki-,https://www.saki-anime.com/1st/character_kazekoshi.html,,已确认（本轮）
+3,kazekoshi,風越女子高校,风越女子高中,深堀純代,深堀纯代,是,,制作,已安装,Sumiyo_Fukabori,咲-Saki-,https://www.saki-anime.com/1st/character_kazekoshi.html,,已确认（本轮）
+3,kazekoshi,風越女子高校,风越女子高中,文堂星夏,文堂星夏,是,中堅,制作,已安装,Seika_Bundo,咲-Saki-,https://www.saki-anime.com/1st/character_kazekoshi.html | https://www.saki-anime.com/1st/story_12.html,,已确认（本轮）
+4,tsuruga,鶴賀学園,鹤贺学园,加治木ゆみ,加治木由美,是,大将,制作,已安装,Yumi_Kajiki,咲-Saki-,https://www.saki-anime.com/1st/character_tsuruga.html | https://www.saki-anime.com/1st/story_15.html,,已确认（本轮）
+4,tsuruga,鶴賀学園,鹤贺学园,東横桃子,东横桃子,是,,制作,已安装,Momoko_Toyoko,咲-Saki-,https://www.saki-anime.com/1st/character_tsuruga.html,,已确认（本轮）
+4,tsuruga,鶴賀学園,鹤贺学园,蒲原智美,蒲原智美,是,,制作,已安装,Satomi_Kanbara,咲-Saki-,https://www.saki-anime.com/1st/character_tsuruga.html,,已确认（本轮）
+4,tsuruga,鶴賀学園,鹤贺学园,妹尾佳織,妹尾佳织,是,,制作,已安装,Kaori_Senoo,咲-Saki-,https://www.saki-anime.com/1st/character_tsuruga.html,,已确认（本轮）
+4,tsuruga,鶴賀学園,鹤贺学园,津山睦月,津山睦月,是,,制作,已安装,Mutsuki_Tsuyama,咲-Saki-,https://www.saki-anime.com/1st/character_tsuruga.html,,已确认（本轮）
+5,achiga,阿知賀女子学院,阿知贺女子学院,松実玄,松实玄,是,先鋒,制作,已安装,Kuro_Matsumi,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/index.php | https://www.saki-anime.com/achiga/goods/bddvd_10.php,,已确认（本轮）
+5,achiga,阿知賀女子学院,阿知贺女子学院,松実宥,松实宥,是,次鋒,制作,已安装,Yuu_Matsumi,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/index.php | https://www.saki-anime.com/achiga/goods/bddvd_10.php,,已确认（本轮）
+5,achiga,阿知賀女子学院,阿知贺女子学院,新子憧,新子憧,是,中堅,制作,已安装,Ako_Atarashi,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/index.php | https://www.saki-anime.com/achiga/goods/bddvd_10.php,,已确认（本轮）
+5,achiga,阿知賀女子学院,阿知贺女子学院,鷺森灼,鹭森灼,是,副将,制作,已安装,Arata_Sagimori,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/index.php | https://www.saki-anime.com/achiga/goods/bddvd_10.php,,已确认（本轮）
+5,achiga,阿知賀女子学院,阿知贺女子学院,高鴨穏乃,高鸭稳乃,是,大将,制作,已安装,Shizuno_Takakamo,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/index.php | https://www.saki-anime.com/achiga/goods/bddvd_10.php,,已确认（本轮）
+6,senriyama,千里山女子高校,千里山女子高中,園城寺怜,园城寺怜,是,先鋒,制作,已安装,Toki_Onjoji,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/senriyama.php | https://www.saki-anime.com/achiga/story/episode_11.php | https://www.saki-anime.com/achiga/story/episode_13.php | https://www.saki-anime.com/achiga/story/episode_15.php,,已确认（本轮）
+6,senriyama,千里山女子高校,千里山女子高中,清水谷竜華,清水谷龙华,是,大将,制作,已安装,Ryuuka_Shimizudani,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/senriyama.php | https://www.saki-anime.com/achiga/story/episode_11.php | https://www.saki-anime.com/achiga/story/episode_13.php | https://www.saki-anime.com/achiga/story/episode_15.php,,已确认（本轮）
+6,senriyama,千里山女子高校,千里山女子高中,江口セーラ,江口塞拉,是,,制作,已安装,Sera_Eguchi,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/senriyama.php | https://www.saki-anime.com/achiga/story/episode_11.php | https://www.saki-anime.com/achiga/story/episode_13.php | https://www.saki-anime.com/achiga/story/episode_15.php,,已确认（本轮）
+6,senriyama,千里山女子高校,千里山女子高中,船久保浩子,船久保浩子,是,,制作,已安装,Hiroko_Funakubo,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/senriyama.php | https://www.saki-anime.com/achiga/story/episode_11.php | https://www.saki-anime.com/achiga/story/episode_13.php | https://www.saki-anime.com/achiga/story/episode_15.php,,已确认（本轮）
+6,senriyama,千里山女子高校,千里山女子高中,二条泉,二条泉,是,次鋒,制作,已安装,Izumi_Nijo,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/senriyama.php | https://www.saki-anime.com/achiga/story/episode_11.php | https://www.saki-anime.com/achiga/story/episode_13.php | https://www.saki-anime.com/achiga/story/episode_15.php,,已确认（本轮）
+7,shiraitodai,白糸台高校,白糸台高中,宮永照,宫永照,是,先鋒,制作,已安装,Teru_Miyanaga,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shiraito.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_14.php,,已确认（本轮）
+7,shiraitodai,白糸台高校,白糸台高中,弘世菫,弘世堇,是,次鋒,制作,已安装,Sumire_Hirose,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shiraito.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_14.php,,已确认（本轮）
+7,shiraitodai,白糸台高校,白糸台高中,渋谷尭深,涩谷尧深,是,中堅,制作,已安装,Takami_Shibuya,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shiraito.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_14.php,,已确认（本轮）
+7,shiraitodai,白糸台高校,白糸台高中,亦野誠子,亦野诚子,是,副将,制作,已安装,Seiko_Matano,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shiraito.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_14.php,,已确认（本轮）
+7,shiraitodai,白糸台高校,白糸台高中,大星淡,大星淡,是,大将,制作,已安装,Awai_Ohoshi,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shiraito.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_14.php,,已确认（本轮）
+8,shindouji,新道寺女子高校,新道寺女子高中,花田煌,花田煌,是,先鋒,制作,已安装,Kirame_Hanada,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shindoji.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_15.php,,尚无确认
+8,shindouji,新道寺女子高校,新道寺女子高中,安河内美子,安河内美子,是,次鋒,制作,已分层，待 Cubism 绑定,Yoshiko_Yasukouchi,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shindoji.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_15.php,,尚无确认
+8,shindouji,新道寺女子高校,新道寺女子高中,江崎仁美,江崎仁美,是,中堅,制作,已分层，待 Cubism 绑定,Hitomi_Ezaki,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shindoji.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_15.php,,尚无确认
+8,shindouji,新道寺女子高校,新道寺女子高中,白水哩,白水哩,是,副将,制作,已分层，待 Cubism 绑定,Mairu_Shirouzu,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shindoji.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_15.php,,尚无确认
+8,shindouji,新道寺女子高校,新道寺女子高中,鶴田姫子,鹤田姬子,是,大将,制作,已分层，待 Cubism 绑定,Himeko_Tsuruta,咲-Saki- 阿知贺篇,https://www.saki-anime.com/achiga/character/shindoji.php | https://www.saki-anime.com/achiga/story/episode_09.php | https://www.saki-anime.com/achiga/story/episode_15.php,,尚无确认
+9,himematsu,姫松高校,姬松高中,上重漫,上重漫,是,先鋒,制作,已分层，待 Cubism 绑定,Suzu_Ueshige,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=himematsu,,尚无确认
+9,himematsu,姫松高校,姬松高中,真瀬由子,真濑由子,是,次鋒,制作,已分层，待 Cubism 绑定,Yuko_Mase,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=himematsu,,尚无确认
+9,himematsu,姫松高校,姬松高中,愛宕洋榎,爱宕洋榎,是,中堅,制作,已分层，待 Cubism 绑定,Hiroe_Atago,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=himematsu,,尚无确认
+9,himematsu,姫松高校,姬松高中,愛宕絹恵,爱宕绢惠,是,副将,制作,已分层，待 Cubism 绑定,Kinue_Atago,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=himematsu,,尚无确认
+9,himematsu,姫松高校,姬松高中,末原恭子,末原恭子,是,大将,制作,已分层，待 Cubism 绑定,Kyoko_Suehara,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=himematsu,,尚无确认
+10,eisui,永水女子高校,永水女子高中,神代小蒔,神代小莳,是,先鋒,制作,已分层，待 Cubism 绑定,Komaki_Jindai,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=eisui,,尚无确认
+10,eisui,永水女子高校,永水女子高中,狩宿巴,狩宿巴,是,次鋒,制作,已分层，待 Cubism 绑定,Tomoe_Karijuku,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=eisui,,尚无确认
+10,eisui,永水女子高校,永水女子高中,滝見春,泷见春,是,中堅,制作,已分层，待 Cubism 绑定,Haru_Takimi,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=eisui,,尚无确认
+10,eisui,永水女子高校,永水女子高中,薄墨初美,薄墨初美,是,副将,制作,已分层，待 Cubism 绑定,Hatsumi_Usuzumi,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=eisui,,尚无确认
+10,eisui,永水女子高校,永水女子高中,石戸霞,石户霞,是,大将,制作,已分层，待 Cubism 绑定,Kasumi_Iwato,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=eisui,,尚无确认
+11,miyamori,宮守女子高校,宫守女子高中,小瀬川白望,小濑川白望,是,先鋒,制作,已分层，待 Cubism 绑定,Shiromi_Kosegawa,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=miyamori | https://www.saki-anime.com/story/,,尚无确认
+11,miyamori,宮守女子高校,宫守女子高中,エイスリン・ウィッシュアート,艾丝琳·维许阿特,是,次鋒,制作,已分层，待 Cubism 绑定,Aislinn_Wishart,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=miyamori | https://www.saki-anime.com/story/,,尚无确认
+11,miyamori,宮守女子高校,宫守女子高中,鹿倉胡桃,鹿仓胡桃,是,中堅,制作,已分层，待 Cubism 绑定,Kurumi_Kakura,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=miyamori | https://www.saki-anime.com/story/,,尚无确认
+11,miyamori,宮守女子高校,宫守女子高中,臼沢塞,臼泽塞,是,副将,制作,已分层，待 Cubism 绑定,Sae_Usuzawa,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=miyamori | https://www.saki-anime.com/story/,,尚无确认
+11,miyamori,宮守女子高校,宫守女子高中,姉帯豊音,姊带丰音,是,大将,制作,已分层，待 Cubism 绑定,Toyone_Anetai,咲-Saki- 全国篇,https://www.saki-anime.com/character/?school=miyamori | https://www.saki-anime.com/story/,,尚无确认

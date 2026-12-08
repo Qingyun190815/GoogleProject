@@ -1,8 +1,12 @@
-# 参考四视图的 Live2D 分层素材生成器
+# 天才麻将少女 Live2D 角色工程
 
-当前版本为 V4：按最初四视图重新制作透明头部原画，在原始分辨率拆分脸、眼睛与头发，再与现有身体、水手服分层合成透明 RGB 8-bit PSD。另提供 RigReady 遮挡区补绘版和本地 Canvas2D / WebGL 交互预览器。
+正式选手名单已核对 **98 位**，其中 **92 位**已有全身原画与分层 PSD，**35 位**已有 Cubism 工程和已安装的 VTube Studio 模型，**34 位**已在 VTube Studio 界面逐一载入。正式选手批次排除宫永咲和须贺京太郎。
 
-**当前阶段：绑定素材与运动预演。** 尚未完成 Cubism 网格、变形器、参数绑定与物理制作，也未导出 `.cmo3`、`.moc3`、`.model3.json` 或 `.physics3.json`。网页预览器使用 PNG 图层模拟运动，没有使用 Cubism SDK。完整进度及验证范围见 [当前进度](docs/PROGRESS.md)。
+查看各校制作阶段、已载入名单、下载包内容和安装位置。[逐校进度](output/saki_roster/current_model_progress.md) · [下载与安装](docs/PROGRESS.md) · [GitHub Release](https://github.com/Qingyun190815/GoogleProject/releases/tag/roster-2026-12-08)
+
+## 宫永咲 V4 原始项目
+
+V4 按最初四视图重新制作透明头部原画，在原始分辨率拆分脸、眼睛与头发，再与现有身体、水手服分层合成透明 RGB 8-bit PSD。另提供 RigReady 遮挡区补绘版和本地 Canvas2D / WebGL 交互预览器。
 
 ![参考与 V4 重制对照](output/previews/v4_preview_reference_comparison.png)
 
@@ -22,7 +26,7 @@ python scripts/upgrade_v4_rigready.py
 | 完整透明合成 PNG | [查看 PNG](output/Saki_Miyanaga_Reference4View_V4_Live2D.png) |
 | 参数名称与害羞表情参数预设 | [查看 JSON 预设](output/cubism_presets/) |
 
-基础 V4 和当前 RigReady 均已通过完整 RLE 校验及独立 psd-tools 读取、透明通道和头/胸区域重合成检查；尚未完成编辑器实机绑定验收。
+宫永咲的 V4 基础 PSD 和 RigReady PSD 均已通过完整 RLE 校验、独立 psd-tools 读取、透明通道检查及头胸区域重合成检查。
 
 预览与基础拆件位于 `output/previews/v4_*.png` 和 `output/Saki_Miyanaga_V4_Parts/`。基础 V4 的位置与默认显隐记录在同名 `.parts.json`，RigReady 的导出几何与显隐记录在预览器 `assets/manifest.json`。
 
